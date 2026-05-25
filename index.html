@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>📚 Kisi-Kisi Quiz Database Technology – MySQL LENGKAP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;
+      --accent:#58a6ff;--accent2:#3fb950;--accent3:#f78166;--accent4:#d2a8ff;--accent5:#ffa657;
+      --text:#e6edf3;--muted:#8b949e;--kw:#ff7b72;--fn:#d2a8ff;--str:#a5d6ff;
+      --num:#79c0ff;--cmt:#8b949e;--tbl:#ffa657;--alias:#3fb950;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:100;
+      background:rgba(13,17,23,0.92);backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+      padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+    }
+    .nav a{
+      color:var(--muted);font-size:12px;font-weight:600;text-decoration:none;
+      padding:4px 10px;border-radius:6px;border:1px solid transparent;
+      transition:all .2s;white-space:nowrap;
+    }
+    .nav a:hover{color:var(--accent);border-color:var(--accent);background:rgba(88,166,255,.08)}
+    .nav-logo{color:var(--accent);font-weight:800;font-size:13px;margin-right:8px}
+    /* HERO */
+    .hero{
+      background:linear-gradient(135deg,#0d1117 0%,#161b22 40%,#1a1f35 100%);
+      border-bottom:1px solid var(--border);padding:54px 40px 46px;text-align:center;
+      position:relative;overflow:hidden;
+    }
+    .hero::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(88,166,255,.15) 0%,transparent 70%);
+    }
+    .hero-badge{
+      display:inline-block;background:rgba(58,168,80,.15);border:1px solid rgba(63,185,80,.4);
+      color:var(--accent2);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;
+      letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;
+    }
+    .hero h1{
+      font-size:clamp(26px,5vw,50px);font-weight:800;
+      background:linear-gradient(135deg,#58a6ff,#a5d6ff,#d2a8ff);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      margin-bottom:12px;position:relative;
+    }
+    .hero p{color:var(--muted);font-size:15px;max-width:580px;margin:0 auto 26px;position:relative}
+    .score-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative}
+    .score-card{
+      background:var(--surface);border:1px solid var(--border);border-radius:10px;
+      padding:8px 16px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;
+      transition:transform .2s,border-color .2s;
+    }
+    .score-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .score-badge{
+      background:linear-gradient(135deg,#58a6ff,#d2a8ff);color:#000;
+      border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;
+    }
+    /* LAYOUT */
+    .container{max-width:1100px;margin:0 auto;padding:36px 20px 80px}
+    /* SECTION */
+    .section{
+      background:var(--surface);border:1px solid var(--border);border-radius:16px;
+      margin-bottom:32px;overflow:hidden;transition:border-color .3s;
+    }
+    .section:hover{border-color:rgba(88,166,255,.4)}
+    .section-header{
+      padding:18px 26px;display:flex;align-items:center;gap:14px;
+      border-bottom:1px solid var(--border);background:var(--surface2);
+    }
+    .section-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+    .section-title{font-size:19px;font-weight:700}
+    .section-score{
+      margin-left:auto;background:linear-gradient(135deg,#58a6ff22,#d2a8ff22);
+      border:1px solid rgba(88,166,255,.3);color:var(--accent);
+      padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700;
+    }
+    .section-body{padding:22px 26px}
+    /* THEORY */
+    .theory{
+      background:rgba(88,166,255,.06);border-left:3px solid var(--accent);
+      border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:18px;
+      font-size:14px;color:var(--muted);
+    }
+    .theory strong{color:var(--text)}
+    /* CASE LABEL */
+    .case-label{
+      font-size:13px;font-weight:700;color:var(--accent5);
+      margin:22px 0 6px;display:flex;align-items:center;gap:8px;
+      border-bottom:1px solid #21262d;padding-bottom:6px;
+    }
+    .case-label .num-badge{
+      background:rgba(255,166,87,.15);border:1px solid rgba(255,166,87,.4);
+      color:var(--accent5);border-radius:6px;padding:1px 8px;font-size:11px;font-weight:800;
+    }
+    .case-label .diff-badge{
+      font-size:10px;padding:1px 7px;border-radius:10px;font-weight:700;
+    }
+    .easy{background:rgba(63,185,80,.15);border:1px solid rgba(63,185,80,.4);color:#3fb950}
+    .med{background:rgba(255,166,87,.15);border:1px solid rgba(255,166,87,.4);color:#ffa657}
+    .hard{background:rgba(247,129,102,.15);border:1px solid rgba(247,129,102,.4);color:#f78166}
+    /* CODE */
+    .code-block{background:#0d1117;border:1px solid var(--border);border-radius:10px;margin:8px 0 4px;overflow:hidden}
+    .code-header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:7px 14px;background:#161b22;border-bottom:1px solid var(--border);
+    }
+    .code-label{font-size:11px;color:var(--muted);font-family:'Fira Code',monospace}
+    .copy-btn{
+      background:transparent;border:1px solid var(--border);color:var(--muted);
+      padding:2px 9px;border-radius:5px;font-size:11px;cursor:pointer;
+      font-family:'Inter',sans-serif;transition:all .2s;
+    }
+    .copy-btn:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+    pre{
+      padding:18px;font-family:'Fira Code',monospace;font-size:13px;
+      line-height:1.8;overflow-x:auto;white-space:pre;
+    }
+    .kw{color:#ff7b72;font-weight:600}
+    .fn{color:#d2a8ff}
+    .str{color:#a5d6ff}
+    .num{color:#79c0ff}
+    .cmt{color:#8b949e;font-style:italic}
+    .tbl{color:#ffa657}
+    .col{color:#e6edf3}
+    .alias{color:#3fb950;font-style:italic}
+    /* TABLE */
+    .data-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+    .data-table th{background:#21262d;padding:9px 12px;text-align:left;color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+    .data-table td{padding:7px 12px;border-bottom:1px solid #21262d;color:var(--muted)}
+    .data-table tr:hover td{background:rgba(88,166,255,.04);color:var(--text)}
+    /* WARN/INFO */
+    .warn-box{
+      background:rgba(247,129,102,.08);border:1px solid rgba(247,129,102,.3);
+      border-radius:8px;padding:12px 16px;margin:12px 0;font-size:13px;
+      color:var(--accent3);display:flex;gap:8px;align-items:flex-start;
+    }
+    .info-box{
+      background:rgba(88,166,255,.07);border:1px solid rgba(88,166,255,.25);
+      border-radius:8px;padding:12px 16px;margin:12px 0;font-size:13px;
+      color:var(--accent);display:flex;gap:8px;align-items:flex-start;
+    }
+    /* TIPS */
+    .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+    .tip-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:13px 15px;font-size:13px}
+    .tip-card .tip-icon{font-size:17px;margin-bottom:5px}
+    .tip-card strong{color:var(--accent4);display:block;margin-bottom:4px}
+    .tip-card p{color:var(--muted);margin:0}
+    .tip-card code{background:rgba(88,166,255,.1);padding:1px 5px;border-radius:3px;font-family:'Fira Code',monospace;font-size:11.5px;color:var(--accent)}
+    /* QUICK REF */
+    .quick-ref{background:linear-gradient(135deg,#1a1f35,#1c2128);border:1px solid rgba(88,166,255,.25);border-radius:16px;padding:26px;margin-top:36px}
+    .quick-ref h2{color:var(--accent);font-size:19px;margin-bottom:16px}
+    .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .ref-item{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:11px 14px}
+    .ref-item .cmd{font-family:'Fira Code',monospace;font-size:11.5px;color:var(--kw);font-weight:600}
+    .ref-item .desc{font-size:11.5px;color:var(--muted);margin-top:3px}
+    /* DIVIDER */
+    .section-divider{border:none;border-top:1px solid var(--border);margin:24px 0}
+    footer{text-align:center;padding:28px;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}
+    @media(max-width:640px){
+      .section-body{padding:14px}
+      .section-header{padding:12px 14px}
+      pre{font-size:11.5px;padding:12px}
+      .nav{padding:8px 12px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-logo">🗄️ MySQL Quiz</span>
+  <a href="#select">1. SELECT</a>
+  <a href="#union">2. UNION</a>
+  <a href="#orderby">3. ORDER BY</a>
+  <a href="#alter">4. ALTER</a>
+  <a href="#view">5. VIEW</a>
+  <a href="#update">6. UPDATE</a>
+  <a href="#delete">7. DELETE</a>
+  <a href="#advanced">8. ADVANCED</a>
+  <a href="#ref">⚡ Ref</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📖 Database Technology – Kisi-Kisi Lengkap 20 Case/Topik</div>
+  <h1>MySQL Quiz Master Guide</h1>
+  <p>Materi lengkap 20 case per topik termasuk yang kompleks: GROUP BY, HAVING, CASE WHEN, subquery, aggregate, dan pola soal khas Binus. Semangat! 💪</p>
+  <div class="score-grid">
+    <div class="score-card">🔍 Select Data <span class="score-badge">20</span></div>
+    <div class="score-card">🔗 UNION <span class="score-badge">20</span></div>
+    <div class="score-card">↕️ ORDER BY <span class="score-badge">10</span></div>
+    <div class="score-card">🔧 ALTER TABLE <span class="score-badge">10</span></div>
+    <div class="score-card">👁️ CREATE VIEW <span class="score-badge">20</span></div>
+    <div class="score-card">✏️ UPDATE <span class="score-badge">10</span></div>
+    <div class="score-card">🗑️ DELETE <span class="score-badge">10</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ════════════════════════════════════════
+     SKEMA TABEL REFERENSI
+════════════════════════════════════════ -->
+<div class="section" style="margin-bottom:28px">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(88,166,255,.15)">📋</div>
+    <div><div class="section-title">Skema Tabel Referensi (Binus Style)</div>
+    <div style="font-size:12px;color:var(--muted)">Semua contoh menggunakan tabel-tabel ini</div></div>
+  </div>
+  <div class="section-body">
+    <table class="data-table">
+      <thead><tr><th>Tabel</th><th>Kolom Utama</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TransactionHeader</strong></td><td>TransactionID (PK), CustomerID (FK), TransactionDate</td><td>Header transaksi</td></tr>
+        <tr><td><strong>TransactionDetail</strong></td><td>TransactionID (FK), ProductID (FK), quantity, subtotal</td><td>Detail item transaksi</td></tr>
+        <tr><td><strong>MsProduct</strong></td><td>ProductID (PK), ProductName, Price, CategoryID</td><td>Master produk</td></tr>
+        <tr><td><strong>MsCustomer</strong></td><td>CustomerID (PK), CustomerName, City, Email</td><td>Master customer</td></tr>
+        <tr><td><strong>MsCategory</strong></td><td>CategoryID (PK), CategoryName</td><td>Kategori produk</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1. SELECT DATA
+════════════════════════════════════════ -->
+<div class="section" id="select">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(88,166,255,.15)">🔍</div>
+    <div><div class="section-title">1. Select Data</div>
+    <div style="font-size:12px;color:var(--muted)">Basic → JOIN → Agregasi → Subquery → CASE WHEN</div></div>
+    <div class="section-score">20 poin</div>
+  </div>
+  <div class="section-body">
+    <div class="theory"><strong>SELECT</strong> mengambil data. Kombinasikan dengan <strong>JOIN, WHERE, GROUP BY, HAVING, fungsi string/agregat, subquery,</strong> dan <strong>CASE WHEN</strong> untuk soal kompleks.</div>
+
+    <!-- CASE 1 -->
+    <div class="case-label"><span class="num-badge">CASE 1</span> SELECT dasar dengan fungsi string <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-01-basic-string.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span>
+  <span class="col">ProductID</span>,
+  <span class="fn">UPPER</span>(<span class="col">ProductName</span>)               <span class="kw">AS</span> <span class="alias">ProductName</span>,
+  <span class="fn">LOWER</span>(<span class="col">ProductName</span>)               <span class="kw">AS</span> <span class="alias">ProductNameLower</span>,
+  <span class="fn">LENGTH</span>(<span class="col">ProductName</span>)              <span class="kw">AS</span> <span class="alias">NameLength</span>,
+  <span class="fn">REPLACE</span>(<span class="col">ProductName</span>,<span class="str">'Wild'</span>,<span class="str">'W'</span>) <span class="kw">AS</span> <span class="alias">ShortName</span>,
+  <span class="col">Price</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span>;</pre></div>
+
+    <!-- CASE 2 -->
+    <div class="case-label"><span class="num-badge">CASE 2</span> SELECT + LIKE filter berbagai pola <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-02-like.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Produk nama diawali 'Wild'</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'Wild%'</span>;
+
+<span class="cmt">-- Customer nama mengandung spasi (minimal 2 kata)</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span> <span class="kw">WHERE</span> <span class="col">CustomerName</span> <span class="kw">LIKE</span> <span class="str">'% %'</span>;
+
+<span class="cmt">-- Email diakhiri '@gmail.com'</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span> <span class="kw">WHERE</span> <span class="col">Email</span> <span class="kw">LIKE</span> <span class="str">'%@gmail.com'</span>;
+
+<span class="cmt">-- NOT LIKE: produk yang BUKAN kategori 'Wild'</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">ProductName</span> <span class="kw">NOT LIKE</span> <span class="str">'%Wild%'</span>;</pre></div>
+
+    <!-- CASE 3 -->
+    <div class="case-label"><span class="num-badge">CASE 3</span> SELECT + 4-table JOIN (pola khas Binus) <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-03-4join.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span>
+  <span class="fn">REPLACE</span>(<span class="col">td.TransactionID</span>, <span class="str">'TR'</span>, <span class="str">'Wild-'</span>)  <span class="kw">AS</span> <span class="alias">TransactionCode</span>,
+  <span class="col">p.ProductName</span>,
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)                   <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">td.quantity</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">WHERE</span>
+  <span class="col">p.ProductName</span>   <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>
+  <span class="kw">AND</span> <span class="col">c.CustomerName</span> <span class="kw">LIKE</span> <span class="str">'% %'</span>
+  <span class="kw">AND</span> <span class="col">td.quantity</span>   <span class="col">&gt;</span> <span class="num">12</span>;</pre></div>
+
+    <!-- CASE 4 -->
+    <div class="case-label"><span class="num-badge">CASE 4</span> SELECT + 5-table JOIN (dengan kategori) <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-04-5join-category.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span>
+  <span class="fn">REPLACE</span>(<span class="col">th.TransactionID</span>, <span class="str">'TR'</span>, <span class="str">'INV-'</span>) <span class="kw">AS</span> <span class="alias">InvoiceNo</span>,
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)                  <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">cat.CategoryName</span>,
+  <span class="col">p.ProductName</span>,
+  <span class="col">td.quantity</span>,
+  <span class="col">p.Price</span>,
+  (<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>)               <span class="kw">AS</span> <span class="alias">Total</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span>  <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>      <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>    <span class="col">= c.CustomerID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCategory</span>          <span class="alias">cat</span> <span class="kw">ON</span> <span class="col">p.CategoryID</span>     <span class="col">= cat.CategoryID</span>
+<span class="kw">WHERE</span>
+  <span class="col">cat.CategoryName</span> <span class="kw">LIKE</span> <span class="str">'%Organic%'</span>
+  <span class="kw">AND</span> <span class="col">c.City</span>        <span class="kw">LIKE</span> <span class="str">'%Jakarta%'</span>;</pre></div>
+
+    <!-- CASE 5 -->
+    <div class="case-label"><span class="num-badge">CASE 5</span> SELECT + GROUP BY + COUNT/SUM/AVG <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-05-group-aggregate.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Total transaksi per customer</span>
+<span class="kw">SELECT</span>
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)  <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">c.City</span>,
+  <span class="fn">COUNT</span>(<span class="col">th.TransactionID</span>) <span class="kw">AS</span> <span class="alias">TotalTransaksi</span>,
+  <span class="fn">SUM</span>(<span class="col">td.quantity</span>)        <span class="kw">AS</span> <span class="alias">TotalQty</span>,
+  <span class="fn">AVG</span>(<span class="col">p.Price</span>)            <span class="kw">AS</span> <span class="alias">RataHarga</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">GROUP BY</span> <span class="col">c.CustomerID</span>, <span class="col">c.CustomerName</span>, <span class="col">c.City</span>
+<span class="kw">ORDER BY</span> <span class="alias">TotalTransaksi</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CASE 6 -->
+    <div class="case-label"><span class="num-badge">CASE 6</span> SELECT + GROUP BY + HAVING <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-06-having.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Customer yang total transaksinya lebih dari 3x</span>
+<span class="kw">SELECT</span>
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)  <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="fn">COUNT</span>(<span class="col">th.TransactionID</span>) <span class="kw">AS</span> <span class="alias">TotalTransaksi</span>,
+  <span class="fn">SUM</span>(<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>) <span class="kw">AS</span> <span class="alias">TotalBelanja</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">GROUP BY</span> <span class="col">c.CustomerID</span>, <span class="col">c.CustomerName</span>
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(<span class="col">th.TransactionID</span>) <span class="col">&gt;</span> <span class="num">3</span>
+<span class="kw">ORDER BY</span> <span class="alias">TotalBelanja</span> <span class="kw">DESC</span>;</pre></div>
+
+    <div class="info-box">💡 <div><strong>WHERE vs HAVING:</strong> WHERE memfilter baris <em>sebelum</em> GROUP BY. HAVING memfilter grup <em>setelah</em> GROUP BY. Jadi HAVING dipakai untuk kondisi yang melibatkan fungsi agregat (COUNT, SUM, AVG, dll).</div></div>
+
+    <!-- CASE 7 -->
+    <div class="case-label"><span class="num-badge">CASE 7</span> SELECT + CASE WHEN (kolom kondisional) <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-07-case-when.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span>
+  <span class="col">p.ProductName</span>,
+  <span class="col">p.Price</span>,
+  <span class="col">td.quantity</span>,
+  <span class="kw">CASE</span>
+    <span class="kw">WHEN</span> <span class="col">td.quantity</span> <span class="col">&gt;=</span> <span class="num">20</span> <span class="kw">THEN</span> <span class="str">'Large Order'</span>
+    <span class="kw">WHEN</span> <span class="col">td.quantity</span> <span class="col">&gt;=</span> <span class="num">10</span> <span class="kw">THEN</span> <span class="str">'Medium Order'</span>
+    <span class="kw">ELSE</span>                        <span class="str">'Small Order'</span>
+  <span class="kw">END</span>                                         <span class="kw">AS</span> <span class="alias">OrderCategory</span>,
+  <span class="kw">CASE</span>
+    <span class="kw">WHEN</span> <span class="col">p.Price</span> <span class="col">&gt;=</span> <span class="num">100000</span> <span class="kw">THEN</span> <span class="str">'Premium'</span>
+    <span class="kw">WHEN</span> <span class="col">p.Price</span> <span class="col">&gt;=</span> <span class="num">50000</span>  <span class="kw">THEN</span> <span class="str">'Standard'</span>
+    <span class="kw">ELSE</span>                         <span class="str">'Budget'</span>
+  <span class="kw">END</span>                                         <span class="kw">AS</span> <span class="alias">PriceCategory</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span> <span class="kw">ON</span> <span class="col">td.ProductID</span> <span class="col">= p.ProductID</span>
+<span class="kw">ORDER BY</span> <span class="col">p.Price</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CASE 8 -->
+    <div class="case-label"><span class="num-badge">CASE 8</span> SELECT + Subquery di WHERE <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-08-subquery-where.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Produk yang pernah dibeli customer dari Jakarta</span>
+<span class="kw">SELECT</span>
+  <span class="col">p.ProductID</span>,
+  <span class="fn">UPPER</span>(<span class="col">p.ProductName</span>) <span class="kw">AS</span> <span class="alias">ProductName</span>,
+  <span class="col">p.Price</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="alias">p</span>
+<span class="kw">WHERE</span> <span class="col">p.ProductID</span> <span class="kw">IN</span> (
+  <span class="kw">SELECT</span> <span class="col">td.ProductID</span>
+  <span class="kw">FROM</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span>
+  <span class="kw">JOIN</span>  <span class="tbl">TransactionHeader</span>   <span class="alias">th</span> <span class="kw">ON</span> <span class="col">td.TransactionID</span> <span class="col">= th.TransactionID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>  <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+  <span class="kw">WHERE</span> <span class="col">c.City</span> <span class="kw">LIKE</span> <span class="str">'%Jakarta%'</span>
+);</pre></div>
+
+    <!-- CASE 9 -->
+    <div class="case-label"><span class="num-badge">CASE 9</span> SELECT + Subquery di SELECT (scalar) <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-09-scalar-subquery.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span>
+  <span class="col">p.ProductName</span>,
+  <span class="col">p.Price</span>,
+  (<span class="kw">SELECT</span> <span class="fn">AVG</span>(<span class="col">Price</span>) <span class="kw">FROM</span> <span class="tbl">MsProduct</span>) <span class="kw">AS</span> <span class="alias">AvgPrice</span>,
+  <span class="col">p.Price</span> <span class="col">-</span> (<span class="kw">SELECT</span> <span class="fn">AVG</span>(<span class="col">Price</span>) <span class="kw">FROM</span> <span class="tbl">MsProduct</span>) <span class="kw">AS</span> <span class="alias">SelisihDariAvg</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="alias">p</span>
+<span class="kw">ORDER BY</span> <span class="col">p.Price</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CASE 10 -->
+    <div class="case-label"><span class="num-badge">CASE 10</span> SELECT + CONCAT + kondisi tanggal <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-10-concat-date.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span>
+  <span class="fn">CONCAT</span>(<span class="col">c.CustomerName</span>, <span class="str">' - '</span>, <span class="col">c.City</span>)  <span class="kw">AS</span> <span class="alias">CustomerInfo</span>,
+  <span class="fn">CONCAT</span>(<span class="str">'Rp. '</span>, <span class="fn">FORMAT</span>(<span class="col">p.Price</span>,<span class="num">0</span>))      <span class="kw">AS</span> <span class="alias">HargaFormatted</span>,
+  <span class="col">th.TransactionDate</span>,
+  <span class="fn">YEAR</span>(<span class="col">th.TransactionDate</span>)               <span class="kw">AS</span> <span class="alias">Tahun</span>,
+  <span class="fn">MONTH</span>(<span class="col">th.TransactionDate</span>)              <span class="kw">AS</span> <span class="alias">Bulan</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span> <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>  <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>  <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">WHERE</span> <span class="fn">YEAR</span>(<span class="col">th.TransactionDate</span>) <span class="col">=</span> <span class="num">2023</span>;</pre></div>
+
+    <!-- CASE 11 -->
+    <div class="case-label"><span class="num-badge">CASE 11</span> SELECT + LEFT JOIN (tampilkan customer tanpa transaksi) <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-11-left-join.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Customer yang BELUM pernah bertransaksi (LEFT JOIN + IS NULL)</span>
+<span class="kw">SELECT</span>
+  <span class="col">c.CustomerID</span>,
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>) <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">c.City</span>,
+  <span class="col">th.TransactionID</span>       <span class="kw">AS</span> <span class="alias">TransactionID</span>  <span class="cmt">-- akan NULL</span>
+<span class="kw">FROM</span>      <span class="tbl">MsCustomer</span>       <span class="alias">c</span>
+<span class="kw">LEFT JOIN</span> <span class="tbl">TransactionHeader</span> <span class="alias">th</span> <span class="kw">ON</span> <span class="col">c.CustomerID</span> <span class="col">= th.CustomerID</span>
+<span class="kw">WHERE</span> <span class="col">th.TransactionID</span> <span class="kw">IS NULL</span>;</pre></div>
+
+    <!-- CASE 12 -->
+    <div class="case-label"><span class="num-badge">CASE 12</span> SELECT + DISTINCT <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-12-distinct.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Kota unik yang ada di customer</span>
+<span class="kw">SELECT DISTINCT</span> <span class="col">City</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span> <span class="kw">ORDER BY</span> <span class="col">City</span> <span class="kw">ASC</span>;
+
+<span class="cmt">-- Produk unik yang pernah dibeli (tidak duplikat)</span>
+<span class="kw">SELECT DISTINCT</span>
+  <span class="col">p.ProductID</span>,
+  <span class="fn">UPPER</span>(<span class="col">p.ProductName</span>) <span class="kw">AS</span> <span class="alias">ProductName</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span> <span class="kw">ON</span> <span class="col">td.ProductID</span> <span class="col">= p.ProductID</span>
+<span class="kw">ORDER BY</span> <span class="col">p.ProductName</span>;</pre></div>
+
+    <!-- CASE 13 -->
+    <div class="case-label"><span class="num-badge">CASE 13</span> SELECT + MIN / MAX per grup <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-13-min-max.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Harga tertinggi dan terendah per kategori</span>
+<span class="kw">SELECT</span>
+  <span class="col">cat.CategoryName</span>,
+  <span class="fn">MAX</span>(<span class="col">p.Price</span>)   <span class="kw">AS</span> <span class="alias">HargaMax</span>,
+  <span class="fn">MIN</span>(<span class="col">p.Price</span>)   <span class="kw">AS</span> <span class="alias">HargaMin</span>,
+  <span class="fn">AVG</span>(<span class="col">p.Price</span>)   <span class="kw">AS</span> <span class="alias">HargaRata</span>,
+  <span class="fn">COUNT</span>(<span class="col">p.ProductID</span>) <span class="kw">AS</span> <span class="alias">JumlahProduk</span>
+<span class="kw">FROM</span>  <span class="tbl">MsProduct</span>   <span class="alias">p</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCategory</span>  <span class="alias">cat</span> <span class="kw">ON</span> <span class="col">p.CategoryID</span> <span class="col">= cat.CategoryID</span>
+<span class="kw">GROUP BY</span> <span class="col">cat.CategoryID</span>, <span class="col">cat.CategoryName</span>
+<span class="kw">ORDER BY</span> <span class="alias">HargaMax</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CASE 14 -->
+    <div class="case-label"><span class="num-badge">CASE 14</span> SELECT + SUBSTRING / LEFT / RIGHT <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-14-substring.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span>
+  <span class="col">ProductID</span>,
+  <span class="col">ProductName</span>,
+  <span class="fn">LEFT</span>(<span class="col">ProductName</span>, <span class="num">5</span>)         <span class="kw">AS</span> <span class="alias">Prefix5</span>,
+  <span class="fn">RIGHT</span>(<span class="col">ProductName</span>, <span class="num">4</span>)        <span class="kw">AS</span> <span class="alias">Suffix4</span>,
+  <span class="fn">SUBSTRING</span>(<span class="col">ProductName</span>,<span class="num">1</span>,<span class="num">3</span>)  <span class="kw">AS</span> <span class="alias">Sub3</span>,
+  <span class="fn">TRIM</span>(<span class="col">ProductName</span>)           <span class="kw">AS</span> <span class="alias">Trimmed</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span>;</pre></div>
+
+    <!-- CASE 15 -->
+    <div class="case-label"><span class="num-badge">CASE 15</span> SELECT kompleks: JOIN + GROUP BY + HAVING + CASE WHEN <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">select-15-full-complex.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span>
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)         <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">c.City</span>,
+  <span class="fn">COUNT</span>(<span class="col">DISTINCT th.TransactionID</span>) <span class="kw">AS</span> <span class="alias">TotalTransaksi</span>,
+  <span class="fn">SUM</span>(<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>)     <span class="kw">AS</span> <span class="alias">TotalBelanja</span>,
+  <span class="kw">CASE</span>
+    <span class="kw">WHEN</span> <span class="fn">SUM</span>(<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>) <span class="col">&gt;=</span> <span class="num">5000000</span> <span class="kw">THEN</span> <span class="str">'Gold'</span>
+    <span class="kw">WHEN</span> <span class="fn">SUM</span>(<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>) <span class="col">&gt;=</span> <span class="num">2000000</span> <span class="kw">THEN</span> <span class="str">'Silver'</span>
+    <span class="kw">ELSE</span>                                              <span class="str">'Bronze'</span>
+  <span class="kw">END</span>                               <span class="kw">AS</span> <span class="alias">CustomerTier</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">GROUP BY</span> <span class="col">c.CustomerID</span>, <span class="col">c.CustomerName</span>, <span class="col">c.City</span>
+<span class="kw">HAVING</span>   <span class="fn">COUNT</span>(<span class="col">DISTINCT th.TransactionID</span>) <span class="col">&gt;</span> <span class="num">2</span>
+<span class="kw">ORDER BY</span> <span class="alias">TotalBelanja</span> <span class="kw">DESC</span>;</pre></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     2. UNION
+════════════════════════════════════════ -->
+<div class="section" id="union">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(210,168,255,.15)">🔗</div>
+    <div><div class="section-title">2. Select Data with UNION</div>
+    <div style="font-size:12px;color:var(--muted)">Gabungkan 2+ query – jumlah kolom harus identik</div></div>
+    <div class="section-score">20 poin</div>
+  </div>
+  <div class="section-body">
+    <div class="theory"><strong>UNION</strong> gabungkan hasil dua SELECT. <strong>Syarat:</strong> jumlah kolom dan tipe data harus sama. UNION hapus duplikat, UNION ALL pertahankan semua baris.</div>
+
+    <!-- CASE 1 -->
+    <div class="case-label"><span class="num-badge">CASE 1</span> UNION dasar dari tabel sama, kondisi berbeda <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">union-01-basic.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Customer dari Jakarta UNION customer dari Bandung</span>
+<span class="kw">SELECT</span> <span class="col">CustomerID</span>, <span class="col">CustomerName</span>, <span class="col">City</span>
+<span class="kw">FROM</span>   <span class="tbl">MsCustomer</span>
+<span class="kw">WHERE</span>  <span class="col">City</span> <span class="col">=</span> <span class="str">'Jakarta'</span>
+
+<span class="kw">UNION</span>
+
+<span class="kw">SELECT</span> <span class="col">CustomerID</span>, <span class="col">CustomerName</span>, <span class="col">City</span>
+<span class="kw">FROM</span>   <span class="tbl">MsCustomer</span>
+<span class="kw">WHERE</span>  <span class="col">City</span> <span class="col">=</span> <span class="str">'Bandung'</span>
+
+<span class="kw">ORDER BY</span> <span class="col">City</span>, <span class="col">CustomerName</span>;</pre></div>
+
+    <!-- CASE 2 -->
+    <div class="case-label"><span class="num-badge">CASE 2</span> UNION persis seperti soal Binus (Wild + Organic) <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">union-02-binus-style.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- ══ Produk 'Wild' qty > 12 ══</span>
+<span class="kw">SELECT</span>
+  <span class="fn">REPLACE</span>(<span class="col">td.TransactionID</span>, <span class="str">'TR'</span>, <span class="str">'Wild-'</span>)    <span class="kw">AS</span> <span class="alias">TransactionCode</span>,
+  <span class="col">p.ProductName</span>,
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)                       <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">td.quantity</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">WHERE</span>  <span class="col">p.ProductName</span>   <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>
+  <span class="kw">AND</span>  <span class="col">c.CustomerName</span> <span class="kw">LIKE</span> <span class="str">'% %'</span>
+  <span class="kw">AND</span>  <span class="col">td.quantity</span>   <span class="col">&gt;</span> <span class="num">12</span>
+
+<span class="kw">UNION</span>
+
+<span class="cmt">-- ══ Produk 'Organic' qty < 12 ══</span>
+<span class="kw">SELECT</span>
+  <span class="fn">REPLACE</span>(<span class="col">td.TransactionID</span>, <span class="str">'TR'</span>, <span class="str">'Organic-'</span>) <span class="kw">AS</span> <span class="alias">TransactionCode</span>,
+  <span class="col">p.ProductName</span>,
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)                       <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">td.quantity</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">WHERE</span>  <span class="col">p.ProductName</span>   <span class="kw">LIKE</span> <span class="str">'%Organic%'</span>
+  <span class="kw">AND</span>  <span class="col">c.CustomerName</span> <span class="kw">LIKE</span> <span class="str">'% %'</span>
+  <span class="kw">AND</span>  <span class="col">td.quantity</span>   <span class="col">&lt;</span> <span class="num">12</span>;</pre></div>
+
+    <!-- CASE 3 -->
+    <div class="case-label"><span class="num-badge">CASE 3</span> UNION 3 query sekaligus <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">union-03-triple.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Gold: qty > 20</span>
+<span class="kw">SELECT</span>
+  <span class="fn">REPLACE</span>(<span class="col">td.TransactionID</span>,<span class="str">'TR'</span>,<span class="str">'GOLD-'</span>)    <span class="kw">AS</span> <span class="alias">TrxCode</span>,
+  <span class="col">p.ProductName</span>, <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>) <span class="kw">AS</span> <span class="alias">Customer</span>,
+  <span class="col">td.quantity</span>,   <span class="str">'Gold'</span>                  <span class="kw">AS</span> <span class="alias">Tier</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span> <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span> <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span>  <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>         <span class="alias">c</span>  <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">WHERE</span> <span class="col">td.quantity</span> <span class="col">&gt;</span> <span class="num">20</span>
+
+<span class="kw">UNION</span>
+
+<span class="cmt">-- Silver: qty 10-20</span>
+<span class="kw">SELECT</span>
+  <span class="fn">REPLACE</span>(<span class="col">td.TransactionID</span>,<span class="str">'TR'</span>,<span class="str">'SILV-'</span>)  <span class="kw">AS</span> <span class="alias">TrxCode</span>,
+  <span class="col">p.ProductName</span>, <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>) <span class="kw">AS</span> <span class="alias">Customer</span>,
+  <span class="col">td.quantity</span>,   <span class="str">'Silver'</span>                <span class="kw">AS</span> <span class="alias">Tier</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span> <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span> <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span>  <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>         <span class="alias">c</span>  <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">WHERE</span> <span class="col">td.quantity</span> <span class="kw">BETWEEN</span> <span class="num">10</span> <span class="kw">AND</span> <span class="num">20</span>
+
+<span class="kw">UNION</span>
+
+<span class="cmt">-- Bronze: qty < 10</span>
+<span class="kw">SELECT</span>
+  <span class="fn">REPLACE</span>(<span class="col">td.TransactionID</span>,<span class="str">'TR'</span>,<span class="str">'BRNZ-'</span>) <span class="kw">AS</span> <span class="alias">TrxCode</span>,
+  <span class="col">p.ProductName</span>, <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>) <span class="kw">AS</span> <span class="alias">Customer</span>,
+  <span class="col">td.quantity</span>,   <span class="str">'Bronze'</span>               <span class="kw">AS</span> <span class="alias">Tier</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span> <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span> <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span>  <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>         <span class="alias">c</span>  <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">WHERE</span> <span class="col">td.quantity</span> <span class="col">&lt;</span> <span class="num">10</span>
+
+<span class="kw">ORDER BY</span> <span class="alias">Tier</span>, <span class="col">quantity</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CASE 4 -->
+    <div class="case-label"><span class="num-badge">CASE 4</span> UNION + ORDER BY di akhir + literal kolom <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">union-04-literal-orderby.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Gabung produk mahal + produk murah, tambah label</span>
+<span class="kw">SELECT</span>
+  <span class="col">ProductName</span>,
+  <span class="col">Price</span>,
+  <span class="str">'Mahal'</span>    <span class="kw">AS</span> <span class="alias">Kategori</span>   <span class="cmt">-- literal string sebagai kolom</span>
+<span class="kw">FROM</span>  <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span> <span class="col">Price</span> <span class="col">&gt;</span> <span class="num">100000</span>
+
+<span class="kw">UNION</span>
+
+<span class="kw">SELECT</span>
+  <span class="col">ProductName</span>,
+  <span class="col">Price</span>,
+  <span class="str">'Murah'</span>    <span class="kw">AS</span> <span class="alias">Kategori</span>
+<span class="kw">FROM</span>  <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span> <span class="col">Price</span> <span class="col">&lt;=</span> <span class="num">50000</span>
+
+<span class="kw">ORDER BY</span> <span class="alias">Kategori</span>, <span class="col">Price</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CASE 5 -->
+    <div class="case-label"><span class="num-badge">CASE 5</span> UNION ALL vs UNION (perbedaan duplikat) <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">union-05-union-all.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- UNION: hapus duplikat otomatis</span>
+<span class="kw">SELECT</span> <span class="col">City</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span>
+<span class="kw">UNION</span>
+<span class="kw">SELECT</span> <span class="col">City</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span>;
+
+<span class="cmt">-- UNION ALL: simpan semua termasuk duplikat</span>
+<span class="kw">SELECT</span> <span class="col">City</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span>
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="col">City</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span>;</pre></div>
+
+    <div class="warn-box">⚠️ <div><strong>Aturan UNION:</strong> (1) Jumlah kolom harus SAMA. (2) Tipe data harus KOMPATIBEL. (3) Nama kolom hasil diambil dari query PERTAMA. (4) ORDER BY hanya di bagian PALING AKHIR.</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     3. ORDER BY
+════════════════════════════════════════ -->
+<div class="section" id="orderby">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(63,185,80,.15)">↕️</div>
+    <div><div class="section-title">3. Select Data with ORDER BY</div>
+    <div style="font-size:12px;color:var(--muted)">ASC/DESC, multi-kolom, CASE WHEN dalam ORDER, LIMIT</div></div>
+    <div class="section-score">10 poin</div>
+  </div>
+  <div class="section-body">
+    <div class="theory">ORDER BY mengurutkan hasil. Default = ASC. Bisa kombinasi beberapa kolom, pakai alias, atau ekspresi CASE WHEN.</div>
+
+    <!-- CASE 1 -->
+    <div class="case-label"><span class="num-badge">CASE 1</span> ORDER BY single column ASC/DESC <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">orderby-01.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span> <span class="col">ProductName</span>, <span class="col">Price</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">ORDER BY</span> <span class="col">Price</span> <span class="kw">ASC</span>;
+<span class="kw">SELECT</span> <span class="col">ProductName</span>, <span class="col">Price</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">ORDER BY</span> <span class="col">Price</span> <span class="kw">DESC</span>;
+<span class="kw">SELECT</span> <span class="col">CustomerName</span>, <span class="col">City</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span> <span class="kw">ORDER BY</span> <span class="col">CustomerName</span>;</pre></div>
+
+    <!-- CASE 2 -->
+    <div class="case-label"><span class="num-badge">CASE 2</span> ORDER BY multi-kolom <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">orderby-02-multi.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Urut kota A-Z, lalu per kota nama customer Z-A</span>
+<span class="kw">SELECT</span> <span class="col">CustomerName</span>, <span class="col">City</span>
+<span class="kw">FROM</span>   <span class="tbl">MsCustomer</span>
+<span class="kw">ORDER BY</span> <span class="col">City</span> <span class="kw">ASC</span>, <span class="col">CustomerName</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CASE 3 -->
+    <div class="case-label"><span class="num-badge">CASE 3</span> ORDER BY + JOIN + alias kolom <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">orderby-03-join-alias.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">SELECT</span>
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>) <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">p.ProductName</span>,
+  <span class="col">td.quantity</span>,
+  (<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>) <span class="kw">AS</span> <span class="alias">Subtotal</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">ORDER BY</span> <span class="alias">Subtotal</span> <span class="kw">DESC</span>, <span class="col">p.ProductName</span> <span class="kw">ASC</span>;</pre></div>
+
+    <!-- CASE 4 -->
+    <div class="case-label"><span class="num-badge">CASE 4</span> ORDER BY + LIMIT (Top N) <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">orderby-04-limit.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Top 5 produk termahal</span>
+<span class="kw">SELECT</span> <span class="col">ProductName</span>, <span class="col">Price</span>
+<span class="kw">FROM</span>   <span class="tbl">MsProduct</span>
+<span class="kw">ORDER BY</span> <span class="col">Price</span> <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">5</span>;
+
+<span class="cmt">-- Halaman ke-2 (skip 5, ambil 5 berikutnya)</span>
+<span class="kw">SELECT</span> <span class="col">ProductName</span>, <span class="col">Price</span>
+<span class="kw">FROM</span>   <span class="tbl">MsProduct</span>
+<span class="kw">ORDER BY</span> <span class="col">Price</span> <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">5</span> <span class="kw">OFFSET</span> <span class="num">5</span>;</pre></div>
+
+    <!-- CASE 5 -->
+    <div class="case-label"><span class="num-badge">CASE 5</span> ORDER BY + GROUP BY + agregat <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">orderby-05-group-order.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Produk diurutkan dari yang paling sering dibeli</span>
+<span class="kw">SELECT</span>
+  <span class="fn">UPPER</span>(<span class="col">p.ProductName</span>) <span class="kw">AS</span> <span class="alias">ProductName</span>,
+  <span class="fn">SUM</span>(<span class="col">td.quantity</span>)     <span class="kw">AS</span> <span class="alias">TotalTerjual</span>,
+  <span class="fn">COUNT</span>(<span class="col">td.TransactionID</span>) <span class="kw">AS</span> <span class="alias">JumlahOrder</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span> <span class="kw">ON</span> <span class="col">td.ProductID</span> <span class="col">= p.ProductID</span>
+<span class="kw">GROUP BY</span> <span class="col">p.ProductID</span>, <span class="col">p.ProductName</span>
+<span class="kw">ORDER BY</span> <span class="alias">TotalTerjual</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CASE 6 -->
+    <div class="case-label"><span class="num-badge">CASE 6</span> ORDER BY dengan CASE WHEN (custom sort) <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">orderby-06-case-sort.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Urutkan: Jakarta dulu, Bandung, lalu kota lain</span>
+<span class="kw">SELECT</span> <span class="col">CustomerName</span>, <span class="col">City</span>
+<span class="kw">FROM</span>   <span class="tbl">MsCustomer</span>
+<span class="kw">ORDER BY</span>
+  <span class="kw">CASE</span>
+    <span class="kw">WHEN</span> <span class="col">City</span> <span class="col">=</span> <span class="str">'Jakarta'</span> <span class="kw">THEN</span> <span class="num">1</span>
+    <span class="kw">WHEN</span> <span class="col">City</span> <span class="col">=</span> <span class="str">'Bandung'</span> <span class="kw">THEN</span> <span class="num">2</span>
+    <span class="kw">ELSE</span>                       <span class="num">3</span>
+  <span class="kw">END</span>,
+  <span class="col">CustomerName</span> <span class="kw">ASC</span>;</pre></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     4. ALTER TABLE
+════════════════════════════════════════ -->
+<div class="section" id="alter">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,166,87,.15)">🔧</div>
+    <div><div class="section-title">4. Alter Table</div>
+    <div style="font-size:12px;color:var(--muted)">ADD · MODIFY · CHANGE · DROP · RENAME · CONSTRAINT</div></div>
+    <div class="section-score">10 poin</div>
+  </div>
+  <div class="section-body">
+    <div class="theory"><strong>ALTER TABLE</strong> memodifikasi STRUKTUR tabel yang sudah ada, bukan datanya.</div>
+
+    <!-- CASE 1 -->
+    <div class="case-label"><span class="num-badge">CASE 1</span> ADD kolom baru (berbagai posisi) <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">alter-01-add.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Tambah di akhir tabel</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">ADD</span> <span class="col">Stock</span> <span class="fn">INT</span> <span class="kw">DEFAULT</span> <span class="num">0</span>;
+
+<span class="cmt">-- Tambah di posisi pertama</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">ADD</span> <span class="col">CreatedAt</span> <span class="fn">DATETIME</span> <span class="kw">DEFAULT</span> <span class="fn">CURRENT_TIMESTAMP</span> <span class="kw">FIRST</span>;
+
+<span class="cmt">-- Tambah setelah kolom tertentu</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">ADD</span> <span class="col">Discount</span> <span class="fn">DECIMAL</span>(<span class="num">5</span>,<span class="num">2</span>) <span class="kw">DEFAULT</span> <span class="num">0</span> <span class="kw">AFTER</span> <span class="col">Price</span>;</pre></div>
+
+    <!-- CASE 2 -->
+    <div class="case-label"><span class="num-badge">CASE 2</span> ADD banyak kolom sekaligus <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">alter-02-add-multi.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">ALTER TABLE</span> <span class="tbl">MsCustomer</span>
+<span class="kw">ADD</span> <span class="col">PhoneNumber</span> <span class="fn">VARCHAR</span>(<span class="num">15</span>),
+<span class="kw">ADD</span> <span class="col">Email</span>       <span class="fn">VARCHAR</span>(<span class="num">100</span>),
+<span class="kw">ADD</span> <span class="col">JoinDate</span>    <span class="fn">DATE</span> <span class="kw">DEFAULT</span> (<span class="fn">CURDATE</span>());</pre></div>
+
+    <!-- CASE 3 -->
+    <div class="case-label"><span class="num-badge">CASE 3</span> MODIFY COLUMN (ubah tipe / constraint) <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">alter-03-modify.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Ubah tipe VARCHAR lebih panjang</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">MODIFY</span> <span class="kw">COLUMN</span> <span class="col">ProductName</span> <span class="fn">VARCHAR</span>(<span class="num">255</span>) <span class="kw">NOT NULL</span>;
+
+<span class="cmt">-- Ubah INT ke BIGINT</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">MODIFY</span> <span class="kw">COLUMN</span> <span class="col">Stock</span> <span class="fn">BIGINT</span> <span class="kw">DEFAULT</span> <span class="num">0</span>;
+
+<span class="cmt">-- Ubah ke NOT NULL</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsCustomer</span>
+<span class="kw">MODIFY</span> <span class="kw">COLUMN</span> <span class="col">City</span> <span class="fn">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>;</pre></div>
+
+    <!-- CASE 4 -->
+    <div class="case-label"><span class="num-badge">CASE 4</span> CHANGE (rename + ubah tipe) <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">alter-04-change.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- CHANGE: ganti nama DAN tipe sekaligus</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">CHANGE</span> <span class="col">Stock</span> <span class="col">StockBarang</span> <span class="fn">INT</span> <span class="kw">NOT NULL</span> <span class="kw">DEFAULT</span> <span class="num">0</span>;
+
+<span class="cmt">-- RENAME COLUMN (MySQL 8.0+, hanya ganti nama)</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">RENAME COLUMN</span> <span class="col">Discount</span> <span class="kw">TO</span> <span class="col">DiscountPct</span>;</pre></div>
+
+    <!-- CASE 5 -->
+    <div class="case-label"><span class="num-badge">CASE 5</span> DROP COLUMN <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">alter-05-drop-col.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">DROP</span> <span class="kw">COLUMN</span> <span class="col">Discount</span>;
+
+<span class="cmt">-- Hapus beberapa kolom sekaligus</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">DROP</span> <span class="kw">COLUMN</span> <span class="col">Stock</span>,
+<span class="kw">DROP</span> <span class="kw">COLUMN</span> <span class="col">CreatedAt</span>;</pre></div>
+
+    <!-- CASE 6 -->
+    <div class="case-label"><span class="num-badge">CASE 6</span> ADD / DROP PRIMARY KEY & FOREIGN KEY <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">alter-06-constraints.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Tambah PRIMARY KEY</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">ADD PRIMARY KEY</span> (<span class="col">ProductID</span>);
+
+<span class="cmt">-- Tambah FOREIGN KEY</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">TransactionDetail</span>
+<span class="kw">ADD CONSTRAINT</span> <span class="col">fk_td_product</span>
+  <span class="kw">FOREIGN KEY</span> (<span class="col">ProductID</span>) <span class="kw">REFERENCES</span> <span class="tbl">MsProduct</span>(<span class="col">ProductID</span>)
+  <span class="kw">ON DELETE CASCADE</span>
+  <span class="kw">ON UPDATE CASCADE</span>;
+
+<span class="cmt">-- Hapus FOREIGN KEY</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">TransactionDetail</span>
+<span class="kw">DROP FOREIGN KEY</span> <span class="col">fk_td_product</span>;
+
+<span class="cmt">-- Hapus PRIMARY KEY</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">DROP PRIMARY KEY</span>;</pre></div>
+
+    <!-- CASE 7 -->
+    <div class="case-label"><span class="num-badge">CASE 7</span> ADD INDEX + UNIQUE <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">alter-07-index.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Tambah INDEX biasa (percepat pencarian)</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">ADD INDEX</span> <span class="col">idx_productname</span> (<span class="col">ProductName</span>);
+
+<span class="cmt">-- Tambah UNIQUE constraint</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsCustomer</span>
+<span class="kw">ADD UNIQUE</span> (<span class="col">Email</span>);
+
+<span class="cmt">-- Hapus INDEX</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsProduct</span>
+<span class="kw">DROP INDEX</span> <span class="col">idx_productname</span>;</pre></div>
+
+    <!-- CASE 8 -->
+    <div class="case-label"><span class="num-badge">CASE 8</span> RENAME TABLE <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">alter-08-rename-table.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Cara 1: ALTER TABLE ... RENAME TO</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">MsCustomer</span> <span class="kw">RENAME TO</span> <span class="tbl">MasterCustomer</span>;
+
+<span class="cmt">-- Cara 2: RENAME TABLE (bisa ganti banyak sekaligus)</span>
+<span class="kw">RENAME TABLE</span>
+  <span class="tbl">MsProduct</span>  <span class="kw">TO</span> <span class="tbl">MasterProduct</span>,
+  <span class="tbl">MsCustomer</span> <span class="kw">TO</span> <span class="tbl">MasterCustomer</span>;</pre></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     5. CREATE VIEW
+════════════════════════════════════════ -->
+<div class="section" id="view">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(210,168,255,.2)">👁️</div>
+    <div><div class="section-title">5. Create View</div>
+    <div style="font-size:12px;color:var(--muted)">Virtual table dari SELECT – bisa berisi JOIN, UNION, GROUP BY, CASE WHEN</div></div>
+    <div class="section-score">20 poin</div>
+  </div>
+  <div class="section-body">
+    <div class="theory"><strong>VIEW</strong> adalah query yang disimpan dengan nama. Tidak menyimpan data fisik – selalu ambil data terkini. Bisa dipakai seperti tabel biasa.</div>
+
+    <!-- CASE 1 -->
+    <div class="case-label"><span class="num-badge">CASE 1</span> VIEW dasar <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">view-01-basic.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">CREATE VIEW</span> <span class="tbl">v_ProductList</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+  <span class="col">ProductID</span>,
+  <span class="fn">UPPER</span>(<span class="col">ProductName</span>) <span class="kw">AS</span> <span class="alias">ProductName</span>,
+  <span class="col">Price</span>
+<span class="kw">FROM</span>  <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span> <span class="col">Price</span> <span class="col">&gt;</span> <span class="num">50000</span>;
+
+<span class="cmt">-- Pakai view seperti tabel</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">v_ProductList</span>;</pre></div>
+
+    <!-- CASE 2 -->
+    <div class="case-label"><span class="num-badge">CASE 2</span> VIEW dengan JOIN (pola Binus) <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">view-02-join.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">CREATE VIEW</span> <span class="tbl">v_WildTransaction</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+  <span class="fn">REPLACE</span>(<span class="col">td.TransactionID</span>, <span class="str">'TR'</span>, <span class="str">'Wild-'</span>)  <span class="kw">AS</span> <span class="alias">TransactionCode</span>,
+  <span class="col">p.ProductName</span>,
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)                     <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">td.quantity</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">WHERE</span> <span class="col">p.ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>
+  <span class="kw">AND</span> <span class="col">td.quantity</span>   <span class="col">&gt;</span> <span class="num">12</span>;</pre></div>
+
+    <!-- CASE 3 -->
+    <div class="case-label"><span class="num-badge">CASE 3</span> VIEW dengan UNION (paling sering keluar!) <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">view-03-union.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">CREATE VIEW</span> <span class="tbl">v_AllGroupedTransaction</span> <span class="kw">AS</span>
+  <span class="kw">SELECT</span>
+    <span class="fn">REPLACE</span>(<span class="col">td.TransactionID</span>,<span class="str">'TR'</span>,<span class="str">'Wild-'</span>)     <span class="kw">AS</span> <span class="alias">TransactionCode</span>,
+    <span class="col">p.ProductName</span>,
+    <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)                      <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+    <span class="col">td.quantity</span>
+  <span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span> <span class="alias">th</span>
+  <span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span> <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span>  <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>         <span class="alias">c</span>  <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+  <span class="kw">WHERE</span> <span class="col">p.ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span> <span class="kw">AND</span> <span class="col">td.quantity</span> <span class="col">&gt;</span> <span class="num">12</span>
+
+<span class="kw">UNION</span>
+
+  <span class="kw">SELECT</span>
+    <span class="fn">REPLACE</span>(<span class="col">td.TransactionID</span>,<span class="str">'TR'</span>,<span class="str">'Organic-'</span>)  <span class="kw">AS</span> <span class="alias">TransactionCode</span>,
+    <span class="col">p.ProductName</span>,
+    <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)                      <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+    <span class="col">td.quantity</span>
+  <span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span> <span class="alias">th</span>
+  <span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span> <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span>  <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>         <span class="alias">c</span>  <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+  <span class="kw">WHERE</span> <span class="col">p.ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Organic%'</span> <span class="kw">AND</span> <span class="col">td.quantity</span> <span class="col">&lt;</span> <span class="num">12</span>;</pre></div>
+
+    <!-- CASE 4 -->
+    <div class="case-label"><span class="num-badge">CASE 4</span> VIEW dengan GROUP BY + agregat <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">view-04-group.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">CREATE VIEW</span> <span class="tbl">v_CustomerSummary</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)             <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">c.City</span>,
+  <span class="fn">COUNT</span>(<span class="col">DISTINCT th.TransactionID</span>)   <span class="kw">AS</span> <span class="alias">TotalTransaksi</span>,
+  <span class="fn">SUM</span>(<span class="col">td.quantity</span>)                   <span class="kw">AS</span> <span class="alias">TotalQty</span>,
+  <span class="fn">SUM</span>(<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>)        <span class="kw">AS</span> <span class="alias">TotalBelanja</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span> <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>  <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>  <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+<span class="kw">GROUP BY</span> <span class="col">c.CustomerID</span>, <span class="col">c.CustomerName</span>, <span class="col">c.City</span>;
+
+<span class="cmt">-- Pakai view dan filter dari luar</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">v_CustomerSummary</span>
+<span class="kw">WHERE</span>  <span class="col">TotalBelanja</span> <span class="col">&gt;</span> <span class="num">1000000</span>
+<span class="kw">ORDER BY</span> <span class="col">TotalBelanja</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CASE 5 -->
+    <div class="case-label"><span class="num-badge">CASE 5</span> VIEW dengan CASE WHEN <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">view-05-case.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">CREATE VIEW</span> <span class="tbl">v_TransactionWithTier</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+  <span class="col">th.TransactionID</span>,
+  <span class="fn">UPPER</span>(<span class="col">c.CustomerName</span>)  <span class="kw">AS</span> <span class="alias">CustomerName</span>,
+  <span class="col">p.ProductName</span>,
+  <span class="col">td.quantity</span>,
+  <span class="col">p.Price</span>,
+  (<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>)  <span class="kw">AS</span> <span class="alias">Subtotal</span>,
+  <span class="kw">CASE</span>
+    <span class="kw">WHEN</span> (<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>) <span class="col">&gt;=</span> <span class="num">1000000</span> <span class="kw">THEN</span> <span class="str">'Premium'</span>
+    <span class="kw">WHEN</span> (<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>) <span class="col">&gt;=</span> <span class="num">500000</span>  <span class="kw">THEN</span> <span class="str">'Standard'</span>
+    <span class="kw">ELSE</span>                                       <span class="str">'Budget'</span>
+  <span class="kw">END</span>                       <span class="kw">AS</span> <span class="alias">TransactionTier</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>;</pre></div>
+
+    <!-- CASE 6 -->
+    <div class="case-label"><span class="num-badge">CASE 6</span> CREATE OR REPLACE VIEW + DROP VIEW <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">view-06-replace-drop.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Update view yang sudah ada (tidak error jika belum ada)</span>
+<span class="kw">CREATE OR REPLACE VIEW</span> <span class="tbl">v_ProductList</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> <span class="col">ProductID</span>, <span class="fn">UPPER</span>(<span class="col">ProductName</span>) <span class="kw">AS</span> <span class="alias">ProductName</span>, <span class="col">Price</span>
+<span class="kw">FROM</span>   <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span>  <span class="col">Price</span> <span class="col">&gt;</span> <span class="num">0</span>;
+
+<span class="cmt">-- Hapus view</span>
+<span class="kw">DROP VIEW IF EXISTS</span> <span class="tbl">v_WildTransaction</span>;
+<span class="kw">DROP VIEW IF EXISTS</span> <span class="tbl">v_ProductList</span>, <span class="tbl">v_CustomerSummary</span>;</pre></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     6. UPDATE DATA
+════════════════════════════════════════ -->
+<div class="section" id="update">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(63,185,80,.15)">✏️</div>
+    <div><div class="section-title">6. Update Data</div>
+    <div style="font-size:12px;color:var(--muted)">SET + WHERE – satu kolom, banyak kolom, ekspresi, subquery</div></div>
+    <div class="section-score">10 poin</div>
+  </div>
+  <div class="section-body">
+    <div class="theory"><strong>UPDATE</strong> mengubah nilai data. WAJIB pakai WHERE! Tanpa WHERE = semua baris berubah.</div>
+
+    <!-- CASE 1 -->
+    <div class="case-label"><span class="num-badge">CASE 1</span> UPDATE satu kolom berdasarkan ID <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">update-01-single.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">UPDATE</span> <span class="tbl">MsProduct</span>
+<span class="kw">SET</span>    <span class="col">Price</span> <span class="col">=</span> <span class="num">85000</span>
+<span class="kw">WHERE</span>  <span class="col">ProductID</span> <span class="col">=</span> <span class="str">'P001'</span>;</pre></div>
+
+    <!-- CASE 2 -->
+    <div class="case-label"><span class="num-badge">CASE 2</span> UPDATE banyak kolom sekaligus <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">update-02-multi-col.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">UPDATE</span> <span class="tbl">MsCustomer</span>
+<span class="kw">SET</span>    <span class="col">CustomerName</span> <span class="col">=</span> <span class="str">'Budi Santoso'</span>,
+       <span class="col">City</span>         <span class="col">=</span> <span class="str">'Surabaya'</span>,
+       <span class="col">Email</span>        <span class="col">=</span> <span class="str">'budi@email.com'</span>
+<span class="kw">WHERE</span>  <span class="col">CustomerID</span>   <span class="col">=</span> <span class="str">'C001'</span>;</pre></div>
+
+    <!-- CASE 3 -->
+    <div class="case-label"><span class="num-badge">CASE 3</span> UPDATE dengan ekspresi matematika <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">update-03-expression.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Naikkan harga semua produk 'Wild' sebesar 10%</span>
+<span class="kw">UPDATE</span> <span class="tbl">MsProduct</span>
+<span class="kw">SET</span>    <span class="col">Price</span> <span class="col">=</span> <span class="col">Price</span> <span class="col">*</span> <span class="num">1.10</span>
+<span class="kw">WHERE</span>  <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>;
+
+<span class="cmt">-- Kurangi qty sebesar 5 jika qty > 10</span>
+<span class="kw">UPDATE</span> <span class="tbl">TransactionDetail</span>
+<span class="kw">SET</span>    <span class="col">quantity</span> <span class="col">=</span> <span class="col">quantity</span> <span class="col">-</span> <span class="num">5</span>
+<span class="kw">WHERE</span>  <span class="col">quantity</span> <span class="col">&gt;</span> <span class="num">10</span>;</pre></div>
+
+    <!-- CASE 4 -->
+    <div class="case-label"><span class="num-badge">CASE 4</span> UPDATE dengan CASE WHEN <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">update-04-case.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Set discount berbeda berdasarkan harga produk</span>
+<span class="kw">UPDATE</span> <span class="tbl">MsProduct</span>
+<span class="kw">SET</span>    <span class="col">Discount</span> <span class="col">=</span>
+  <span class="kw">CASE</span>
+    <span class="kw">WHEN</span> <span class="col">Price</span> <span class="col">&gt;=</span> <span class="num">200000</span> <span class="kw">THEN</span> <span class="num">20</span>
+    <span class="kw">WHEN</span> <span class="col">Price</span> <span class="col">&gt;=</span> <span class="num">100000</span> <span class="kw">THEN</span> <span class="num">15</span>
+    <span class="kw">WHEN</span> <span class="col">Price</span> <span class="col">&gt;=</span> <span class="num">50000</span>  <span class="kw">THEN</span> <span class="num">10</span>
+    <span class="kw">ELSE</span>                       <span class="num">5</span>
+  <span class="kw">END</span>;</pre></div>
+
+    <!-- CASE 5 -->
+    <div class="case-label"><span class="num-badge">CASE 5</span> UPDATE dengan subquery IN <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">update-05-subquery.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Naikkan harga produk yang pernah dibeli customer Jakarta</span>
+<span class="kw">UPDATE</span> <span class="tbl">MsProduct</span>
+<span class="kw">SET</span>    <span class="col">Price</span> <span class="col">=</span> <span class="col">Price</span> <span class="col">*</span> <span class="num">1.05</span>
+<span class="kw">WHERE</span>  <span class="col">ProductID</span> <span class="kw">IN</span> (
+  <span class="kw">SELECT DISTINCT</span> <span class="col">td.ProductID</span>
+  <span class="kw">FROM</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span>
+  <span class="kw">JOIN</span>  <span class="tbl">TransactionHeader</span>   <span class="alias">th</span> <span class="kw">ON</span> <span class="col">td.TransactionID</span> <span class="col">= th.TransactionID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>  <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+  <span class="kw">WHERE</span> <span class="col">c.City</span> <span class="col">=</span> <span class="str">'Jakarta'</span>
+);</pre></div>
+
+    <!-- CASE 6 -->
+    <div class="case-label"><span class="num-badge">CASE 6</span> UPDATE dengan kondisi BETWEEN <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">update-06-between.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Set qty = 10 untuk semua detail dengan qty antara 1-5</span>
+<span class="kw">UPDATE</span> <span class="tbl">TransactionDetail</span>
+<span class="kw">SET</span>    <span class="col">quantity</span> <span class="col">=</span> <span class="num">10</span>
+<span class="kw">WHERE</span>  <span class="col">quantity</span> <span class="kw">BETWEEN</span> <span class="num">1</span> <span class="kw">AND</span> <span class="num">5</span>;</pre></div>
+
+    <div class="warn-box">⚠️ <div><strong>BAHAYA!</strong> <code>UPDATE MsProduct SET Price = 0;</code> tanpa WHERE → SEMUA harga jadi 0. Selalu verify WHERE-mu sebelum eksekusi!</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     7. DELETE DATA
+════════════════════════════════════════ -->
+<div class="section" id="delete">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(247,129,102,.15)">🗑️</div>
+    <div><div class="section-title">7. Delete Data</div>
+    <div style="font-size:12px;color:var(--muted)">Hapus baris – WHERE wajib – TRUNCATE vs DROP</div></div>
+    <div class="section-score">10 poin</div>
+  </div>
+  <div class="section-body">
+    <div class="theory"><strong>DELETE FROM</strong> menghapus satu atau lebih baris. Tanpa WHERE = hapus semua baris (berbahaya!)</div>
+
+    <!-- CASE 1 -->
+    <div class="case-label"><span class="num-badge">CASE 1</span> DELETE berdasarkan ID <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">delete-01-id.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="kw">DELETE FROM</span> <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span> <span class="col">ProductID</span> <span class="col">=</span> <span class="str">'P001'</span>;</pre></div>
+
+    <!-- CASE 2 -->
+    <div class="case-label"><span class="num-badge">CASE 2</span> DELETE dengan LIKE <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">delete-02-like.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Hapus semua produk yang namanya mengandung 'Expired'</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span> <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Expired%'</span>;</pre></div>
+
+    <!-- CASE 3 -->
+    <div class="case-label"><span class="num-badge">CASE 3</span> DELETE dengan kondisi angka dan BETWEEN <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">delete-03-numeric.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Hapus detail transaksi dengan qty = 0</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">TransactionDetail</span>
+<span class="kw">WHERE</span> <span class="col">quantity</span> <span class="col">=</span> <span class="num">0</span>;
+
+<span class="cmt">-- Hapus produk dengan harga sangat murah</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span> <span class="col">Price</span> <span class="kw">BETWEEN</span> <span class="num">0</span> <span class="kw">AND</span> <span class="num">999</span>;</pre></div>
+
+    <!-- CASE 4 -->
+    <div class="case-label"><span class="num-badge">CASE 4</span> DELETE dengan subquery IN <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">delete-04-subquery.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Hapus detail transaksi untuk produk kategori 'Wild'</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">TransactionDetail</span>
+<span class="kw">WHERE</span> <span class="col">ProductID</span> <span class="kw">IN</span> (
+  <span class="kw">SELECT</span> <span class="col">ProductID</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span>
+  <span class="kw">WHERE</span>  <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>
+);
+
+<span class="cmt">-- Hapus customer yang tidak punya transaksi</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">MsCustomer</span>
+<span class="kw">WHERE</span> <span class="col">CustomerID</span> <span class="kw">NOT IN</span> (
+  <span class="kw">SELECT DISTINCT</span> <span class="col">CustomerID</span> <span class="kw">FROM</span> <span class="tbl">TransactionHeader</span>
+);</pre></div>
+
+    <!-- CASE 5 -->
+    <div class="case-label"><span class="num-badge">CASE 5</span> DELETE dengan kondisi AND / OR <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">delete-05-and-or.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Hapus produk: kategori Wild DAN harga kurang dari 50000</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span>  <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>
+  <span class="kw">AND</span>  <span class="col">Price</span> <span class="col">&lt;</span> <span class="num">50000</span>;
+
+<span class="cmt">-- Hapus customer dari Jakarta ATAU Bandung</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">MsCustomer</span>
+<span class="kw">WHERE</span>  <span class="col">City</span> <span class="col">=</span> <span class="str">'Jakarta'</span>
+  <span class="kw">OR</span>   <span class="col">City</span> <span class="col">=</span> <span class="str">'Bandung'</span>;</pre></div>
+
+    <!-- CASE 6 -->
+    <div class="case-label"><span class="num-badge">CASE 6</span> DELETE semua + TRUNCATE + DROP perbedaan <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">delete-06-truncate-drop.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- DELETE tanpa WHERE (hapus semua baris, bisa rollback)</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">MsProduct</span>;
+
+<span class="cmt">-- TRUNCATE (lebih cepat, reset auto-increment, TIDAK bisa rollback)</span>
+<span class="kw">TRUNCATE TABLE</span> <span class="tbl">MsProduct</span>;
+
+<span class="cmt">-- DROP TABLE (hapus tabel + strukturnya)</span>
+<span class="kw">DROP TABLE IF EXISTS</span> <span class="tbl">MsProduct</span>;</pre></div>
+
+    <table class="data-table" style="margin-top:14px">
+      <thead><tr><th>Perintah</th><th>Hapus Baris</th><th>Hapus Struktur</th><th>Bisa Rollback</th><th>Reset Auto-Inc</th></tr></thead>
+      <tbody>
+        <tr><td>DELETE</td><td>✅ (dengan WHERE)</td><td>❌</td><td>✅</td><td>❌</td></tr>
+        <tr><td>TRUNCATE</td><td>✅ (semua)</td><td>❌</td><td>❌</td><td>✅</td></tr>
+        <tr><td>DROP TABLE</td><td>✅ (semua)</td><td>✅</td><td>❌</td><td>✅</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     8. ADVANCED PATTERNS
+════════════════════════════════════════ -->
+<div class="section" id="advanced">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(88,166,255,.2)">🚀</div>
+    <div><div class="section-title">8. Pola Soal Advanced (Kemungkinan Keluar)</div>
+    <div style="font-size:12px;color:var(--muted)">Kombinasi teknik yang sering muncul di quiz Binus level sulit</div></div>
+    <div class="section-score">Bonus Tips</div>
+  </div>
+  <div class="section-body">
+
+    <!-- ADV 1 -->
+    <div class="case-label"><span class="num-badge">ADV 1</span> CREATE VIEW dari UNION + panggil dengan ORDER BY <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">adv-01-view-union-call.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Buat view berisi UNION</span>
+<span class="kw">CREATE VIEW</span> <span class="tbl">v_ProductTier</span> <span class="kw">AS</span>
+  <span class="kw">SELECT</span> <span class="col">ProductID</span>, <span class="col">ProductName</span>, <span class="col">Price</span>, <span class="str">'Premium'</span> <span class="kw">AS</span> <span class="alias">Tier</span>
+  <span class="kw">FROM</span>  <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">Price</span> <span class="col">&gt;=</span> <span class="num">200000</span>
+<span class="kw">UNION</span>
+  <span class="kw">SELECT</span> <span class="col">ProductID</span>, <span class="col">ProductName</span>, <span class="col">Price</span>, <span class="str">'Standard'</span> <span class="kw">AS</span> <span class="alias">Tier</span>
+  <span class="kw">FROM</span>  <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">Price</span> <span class="kw">BETWEEN</span> <span class="num">50000</span> <span class="kw">AND</span> <span class="num">199999</span>
+<span class="kw">UNION</span>
+  <span class="kw">SELECT</span> <span class="col">ProductID</span>, <span class="col">ProductName</span>, <span class="col">Price</span>, <span class="str">'Budget'</span> <span class="kw">AS</span> <span class="alias">Tier</span>
+  <span class="kw">FROM</span>  <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">Price</span> <span class="col">&lt;</span> <span class="num">50000</span>;
+
+<span class="cmt">-- Query dari view</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">v_ProductTier</span>
+<span class="kw">WHERE</span>  <span class="col">Tier</span> <span class="col">=</span> <span class="str">'Premium'</span>
+<span class="kw">ORDER BY</span> <span class="col">Price</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- ADV 2 -->
+    <div class="case-label"><span class="num-badge">ADV 2</span> UPDATE dengan JOIN (MySQL-specific) <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">adv-02-update-join.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Update subtotal di TransactionDetail berdasarkan harga produk</span>
+<span class="kw">UPDATE</span> <span class="tbl">TransactionDetail</span>  <span class="alias">td</span>
+<span class="kw">JOIN</span>   <span class="tbl">MsProduct</span>          <span class="alias">p</span> <span class="kw">ON</span> <span class="col">td.ProductID</span> <span class="col">= p.ProductID</span>
+<span class="kw">SET</span>    <span class="col">td.subtotal</span> <span class="col">=</span> <span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>
+<span class="kw">WHERE</span>  <span class="col">p.ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>;</pre></div>
+
+    <!-- ADV 3 -->
+    <div class="case-label"><span class="num-badge">ADV 3</span> SELECT dengan HAVING + LIKE di agregat <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">adv-03-having-complex.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Produk yang total qty-nya lebih dari rata-rata semua produk</span>
+<span class="kw">SELECT</span>
+  <span class="fn">UPPER</span>(<span class="col">p.ProductName</span>) <span class="kw">AS</span> <span class="alias">ProductName</span>,
+  <span class="fn">SUM</span>(<span class="col">td.quantity</span>)     <span class="kw">AS</span> <span class="alias">TotalQty</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span> <span class="kw">ON</span> <span class="col">td.ProductID</span> <span class="col">= p.ProductID</span>
+<span class="kw">GROUP BY</span> <span class="col">p.ProductID</span>, <span class="col">p.ProductName</span>
+<span class="kw">HAVING</span>   <span class="fn">SUM</span>(<span class="col">td.quantity</span>) <span class="col">&gt;</span> (
+  <span class="kw">SELECT</span> <span class="fn">AVG</span>(<span class="alias">TotalPerProduct</span>)
+  <span class="kw">FROM</span> (
+    <span class="kw">SELECT</span> <span class="fn">SUM</span>(<span class="col">quantity</span>) <span class="kw">AS</span> <span class="alias">TotalPerProduct</span>
+    <span class="kw">FROM</span>   <span class="tbl">TransactionDetail</span>
+    <span class="kw">GROUP BY</span> <span class="col">ProductID</span>
+  ) <span class="alias">sub</span>
+)
+<span class="kw">ORDER BY</span> <span class="alias">TotalQty</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- ADV 4 -->
+    <div class="case-label"><span class="num-badge">ADV 4</span> Pola REPLACE + UPPER + JOIN + UNION + ORDER (combo lengkap) <span class="diff-badge hard">Hard</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">adv-04-full-combo.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- ════ SOAL TIPE PALING SULIT ════
+-- Gabungkan 2 kondisi produk berbeda
+-- Dengan label, fungsi string, dan ORDER BY akhir</span>
+
+<span class="kw">CREATE VIEW</span> <span class="tbl">v_ComplexReport</span> <span class="kw">AS</span>
+
+  <span class="kw">SELECT</span>
+    <span class="fn">REPLACE</span>(<span class="col">th.TransactionID</span>,<span class="str">'TR'</span>,<span class="str">'W'</span>)           <span class="kw">AS</span> <span class="alias">TrxCode</span>,
+    <span class="fn">UPPER</span>(<span class="fn">LEFT</span>(<span class="col">c.CustomerName</span>,<span class="num">10</span>))               <span class="kw">AS</span> <span class="alias">Customer</span>,
+    <span class="col">p.ProductName</span>,
+    <span class="col">td.quantity</span>,
+    <span class="kw">CASE</span>
+      <span class="kw">WHEN</span> <span class="col">td.quantity</span> <span class="col">&gt;</span> <span class="num">15</span> <span class="kw">THEN</span> <span class="str">'HIGH'</span>
+      <span class="kw">ELSE</span> <span class="str">'NORMAL'</span>
+    <span class="kw">END</span>                                             <span class="kw">AS</span> <span class="alias">QtyLabel</span>
+  <span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+  <span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+  <span class="kw">WHERE</span>  <span class="col">p.ProductName</span>   <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>
+    <span class="kw">AND</span>  <span class="col">c.CustomerName</span> <span class="kw">LIKE</span> <span class="str">'% %'</span>
+    <span class="kw">AND</span>  <span class="col">td.quantity</span>   <span class="col">&gt;</span> <span class="num">12</span>
+
+<span class="kw">UNION</span>
+
+  <span class="kw">SELECT</span>
+    <span class="fn">REPLACE</span>(<span class="col">th.TransactionID</span>,<span class="str">'TR'</span>,<span class="str">'O'</span>)           <span class="kw">AS</span> <span class="alias">TrxCode</span>,
+    <span class="fn">UPPER</span>(<span class="fn">LEFT</span>(<span class="col">c.CustomerName</span>,<span class="num">10</span>))               <span class="kw">AS</span> <span class="alias">Customer</span>,
+    <span class="col">p.ProductName</span>,
+    <span class="col">td.quantity</span>,
+    <span class="kw">CASE</span>
+      <span class="kw">WHEN</span> <span class="col">td.quantity</span> <span class="col">&gt;</span> <span class="num">15</span> <span class="kw">THEN</span> <span class="str">'HIGH'</span>
+      <span class="kw">ELSE</span> <span class="str">'NORMAL'</span>
+    <span class="kw">END</span>                                             <span class="kw">AS</span> <span class="alias">QtyLabel</span>
+  <span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span>  <span class="alias">th</span>
+  <span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>   <span class="alias">td</span>  <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>           <span class="alias">p</span>   <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+  <span class="kw">JOIN</span>  <span class="tbl">MsCustomer</span>          <span class="alias">c</span>   <span class="kw">ON</span> <span class="col">th.CustomerID</span>   <span class="col">= c.CustomerID</span>
+  <span class="kw">WHERE</span>  <span class="col">p.ProductName</span>   <span class="kw">LIKE</span> <span class="str">'%Organic%'</span>
+    <span class="kw">AND</span>  <span class="col">c.CustomerName</span> <span class="kw">LIKE</span> <span class="str">'% %'</span>
+    <span class="kw">AND</span>  <span class="col">td.quantity</span>   <span class="col">&lt;</span> <span class="num">12</span>;
+
+<span class="cmt">-- Pakai view + filter + sort</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">v_ComplexReport</span>
+<span class="kw">ORDER BY</span> <span class="col">quantity</span> <span class="kw">DESC</span>;</pre></div>
+
+    <!-- CHEAT SHEET -->
+    <hr class="section-divider"/>
+    <div style="font-size:15px;font-weight:700;color:var(--accent4);margin-bottom:12px">📌 Cheat Sheet – Urutan Penulisan Query SQL</div>
+    <div class="code-block"><div class="code-header"><span class="code-label">urutan-klausa.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- URUTAN WAJIB (jangan sampai kebalik!)</span>
+<span class="kw">SELECT</span>   <span class="col">kolom / fungsi / ekspresi</span>       <span class="cmt">-- 1. Kolom yang ditampilkan</span>
+<span class="kw">FROM</span>     <span class="tbl">tabel_utama</span>                     <span class="cmt">-- 2. Tabel sumber</span>
+<span class="kw">JOIN</span>     <span class="tbl">tabel_lain</span> <span class="kw">ON</span> <span class="col">kondisi</span>          <span class="cmt">-- 3. Join tabel lain</span>
+<span class="kw">WHERE</span>    <span class="col">kondisi_filter_baris</span>            <span class="cmt">-- 4. Filter sebelum group</span>
+<span class="kw">GROUP BY</span> <span class="col">kolom_pengelompokan</span>            <span class="cmt">-- 5. Kelompokkan</span>
+<span class="kw">HAVING</span>   <span class="col">kondisi_agregat</span>               <span class="cmt">-- 6. Filter setelah group</span>
+<span class="kw">ORDER BY</span> <span class="col">kolom_urutan</span> <span class="kw">ASC</span>/<span class="kw">DESC</span>         <span class="cmt">-- 7. Urutkan hasil</span>
+<span class="kw">LIMIT</span>    <span class="num">n</span>;                             <span class="cmt">-- 8. Batasi jumlah baris</span></pre></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     8B. MATERI DARI PDF DB QUIZ 2 (LENGKAP)
+════════════════════════════════════════ -->
+<div class="section" id="pdf-extra">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,166,87,.2)">📄</div>
+    <div><div class="section-title">Materi Tambahan dari DB Quiz 2 (PDF Notes)</div>
+    <div style="font-size:12px;color:var(--muted)">SUBSTRING · YEAR · MONTH · DATE · POSITION · REVERSE · ALTER VIEW · INDEX · TEMP TABLE · INTERSECT · EXCEPT</div></div>
+    <div class="section-score">Dari PDF</div>
+  </div>
+  <div class="section-body">
+
+    <!-- ── STRING FUNCTIONS LENGKAP ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:0 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 A. Fungsi String Lengkap (dari catatan PDF)</div>
+
+    <div class="case-label"><span class="num-badge">STR 1</span> UPPER · LOWER · REVERSE <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">string-upper-lower-reverse.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- UPPER: semua huruf jadi kapital</span>
+<span class="kw">SELECT</span> <span class="fn">UPPER</span>(<span class="col">CustomerName</span>) <span class="kw">AS</span> <span class="alias">NamaKapital</span>
+<span class="kw">FROM</span> <span class="tbl">MsCustomer</span>;
+
+<span class="cmt">-- LOWER: semua huruf jadi kecil</span>
+<span class="kw">SELECT</span> <span class="fn">LOWER</span>(<span class="col">ProductName</span>) <span class="kw">AS</span> <span class="alias">NamaKecil</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span>;
+
+<span class="cmt">-- REVERSE: balik urutan huruf</span>
+<span class="kw">SELECT</span>
+  <span class="col">ProductName</span>,
+  <span class="fn">REVERSE</span>(<span class="col">ProductName</span>) <span class="kw">AS</span> <span class="alias">ReversedName</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span>;
+<span class="cmt">-- Contoh: 'Wild Berry' → 'yrreB dliW'</span></pre></div>
+
+    <div class="case-label"><span class="num-badge">STR 2</span> LEFT · RIGHT · SUBSTRING <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">string-left-right-substring.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- LEFT(col, n) → n karakter dari KIRI</span>
+<span class="kw">SELECT</span>
+  <span class="col">ProductName</span>,
+  <span class="fn">LEFT</span>(<span class="col">ProductName</span>, <span class="num">4</span>)  <span class="kw">AS</span> <span class="alias">Prefix</span>   <span class="cmt">-- 'Wild Berry' → 'Wild'</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span>;
+
+<span class="cmt">-- RIGHT(col, n) → n karakter dari KANAN</span>
+<span class="kw">SELECT</span>
+  <span class="col">ProductName</span>,
+  <span class="fn">RIGHT</span>(<span class="col">ProductName</span>, <span class="num">5</span>) <span class="kw">AS</span> <span class="alias">Suffix</span>   <span class="cmt">-- 'Wild Berry' → 'Berry'</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span>;
+
+<span class="cmt">-- SUBSTRING(col, start, length) → potong dari posisi tertentu</span>
+<span class="kw">SELECT</span>
+  <span class="col">TransactionID</span>,
+  <span class="fn">SUBSTRING</span>(<span class="col">TransactionID</span>, <span class="num">3</span>, <span class="num">3</span>) <span class="kw">AS</span> <span class="alias">IDNumber</span>
+  <span class="cmt">-- 'TR001' → mulai posisi 3, ambil 3 char → '001'</span>
+<span class="kw">FROM</span> <span class="tbl">TransactionHeader</span>;
+
+<span class="cmt">-- SUBSTRING tanpa length → sampai akhir string</span>
+<span class="kw">SELECT</span> <span class="fn">SUBSTRING</span>(<span class="col">ProductName</span>, <span class="num">6</span>) <span class="kw">AS</span> <span class="alias">AfterPos5</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span>;
+<span class="cmt">-- 'Wild Berry' mulai pos 6 → 'Berry'</span></pre></div>
+
+    <div class="case-label"><span class="num-badge">STR 3</span> REPLACE · CONCAT · POSITION <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">string-replace-concat-position.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- REPLACE(col, 'old', 'new') → ganti substring</span>
+<span class="kw">SELECT</span>
+  <span class="col">TransactionID</span>,
+  <span class="fn">REPLACE</span>(<span class="col">TransactionID</span>, <span class="str">'TR'</span>, <span class="str">'Transaction '</span>) <span class="kw">AS</span> <span class="alias">FullTransaction</span>
+<span class="kw">FROM</span> <span class="tbl">TransactionHeader</span>;
+<span class="cmt">-- 'TR001' → 'Transaction 001'</span>
+
+<span class="cmt">-- CONCAT(a, b, c, ...) → gabungkan string</span>
+<span class="kw">SELECT</span>
+  <span class="fn">CONCAT</span>(<span class="col">CustomerName</span>, <span class="str">' - '</span>, <span class="col">City</span>)    <span class="kw">AS</span> <span class="alias">Info</span>,
+  <span class="fn">CONCAT</span>(<span class="str">'Rp. '</span>, <span class="col">Price</span>)                <span class="kw">AS</span> <span class="alias">Harga</span>
+<span class="kw">FROM</span> <span class="tbl">MsCustomer</span>, <span class="tbl">MsProduct</span>;
+
+<span class="cmt">-- POSITION('char' IN col) → posisi karakter pertama</span>
+<span class="kw">SELECT</span>
+  <span class="col">ProductName</span>,
+  <span class="fn">POSITION</span>(<span class="str">'e'</span> <span class="kw">IN</span> <span class="col">ProductName</span>) <span class="kw">AS</span> <span class="alias">PosHurufE</span>
+<span class="cmt">-- 'Berry' → 2 (karena 'e' ada di posisi ke-2)</span>
+<span class="kw">FROM</span> <span class="tbl">MsProduct</span>;</pre></div>
+
+    <!-- ── DATE FUNCTIONS ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 B. Fungsi Tanggal: YEAR · MONTH · DAY · DATE</div>
+
+    <div class="case-label"><span class="num-badge">DATE 1</span> YEAR · MONTH · DAY dari kolom tanggal <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">date-year-month-day.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Ambil komponen tanggal dari TransactionDate</span>
+<span class="kw">SELECT</span>
+  <span class="col">TransactionID</span>,
+  <span class="col">TransactionDate</span>,
+  <span class="fn">YEAR</span>(<span class="col">TransactionDate</span>)    <span class="kw">AS</span> <span class="alias">Tahun</span>,
+  <span class="fn">MONTH</span>(<span class="col">TransactionDate</span>)   <span class="kw">AS</span> <span class="alias">Bulan</span>,
+  <span class="fn">DAY</span>(<span class="col">TransactionDate</span>)     <span class="kw">AS</span> <span class="alias">Tanggal</span>
+<span class="kw">FROM</span> <span class="tbl">TransactionHeader</span>;
+
+<span class="cmt">-- Filter berdasarkan tahun</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">TransactionHeader</span>
+<span class="kw">WHERE</span> <span class="fn">YEAR</span>(<span class="col">TransactionDate</span>) <span class="col">=</span> <span class="num">2023</span>;
+
+<span class="cmt">-- Filter berdasarkan bulan</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">TransactionHeader</span>
+<span class="kw">WHERE</span> <span class="fn">MONTH</span>(<span class="col">TransactionDate</span>) <span class="col">=</span> <span class="num">12</span>;    <span class="cmt">-- Bulan Desember</span>
+
+<span class="cmt">-- Filter kombinasi YEAR + MONTH</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">TransactionHeader</span>
+<span class="kw">WHERE</span> <span class="fn">YEAR</span>(<span class="col">TransactionDate</span>)  <span class="col">=</span> <span class="num">2023</span>
+  <span class="kw">AND</span> <span class="fn">MONTH</span>(<span class="col">TransactionDate</span>) <span class="col">=</span> <span class="num">6</span>;     <span class="cmt">-- Juni 2023</span></pre></div>
+
+    <div class="case-label"><span class="num-badge">DATE 2</span> DATE gabungan dengan JOIN <span class="diff-badge med">Medium</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">date-join-complex.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Laporan per bulan: total transaksi tiap bulan</span>
+<span class="kw">SELECT</span>
+  <span class="fn">YEAR</span>(<span class="col">th.TransactionDate</span>)    <span class="kw">AS</span> <span class="alias">Tahun</span>,
+  <span class="fn">MONTH</span>(<span class="col">th.TransactionDate</span>)   <span class="kw">AS</span> <span class="alias">Bulan</span>,
+  <span class="fn">COUNT</span>(<span class="col">th.TransactionID</span>)     <span class="kw">AS</span> <span class="alias">JumlahTransaksi</span>,
+  <span class="fn">SUM</span>(<span class="col">td.quantity</span> <span class="col">*</span> <span class="col">p.Price</span>) <span class="kw">AS</span> <span class="alias">TotalPendapatan</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionHeader</span> <span class="alias">th</span>
+<span class="kw">JOIN</span>  <span class="tbl">TransactionDetail</span>  <span class="alias">td</span> <span class="kw">ON</span> <span class="col">th.TransactionID</span> <span class="col">= td.TransactionID</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>          <span class="alias">p</span>  <span class="kw">ON</span> <span class="col">td.ProductID</span>     <span class="col">= p.ProductID</span>
+<span class="kw">GROUP BY</span>
+  <span class="fn">YEAR</span>(<span class="col">th.TransactionDate</span>),
+  <span class="fn">MONTH</span>(<span class="col">th.TransactionDate</span>)
+<span class="kw">ORDER BY</span> <span class="alias">Tahun</span>, <span class="alias">Bulan</span>;
+
+<span class="cmt">-- Fungsi tanggal lainnya</span>
+<span class="kw">SELECT</span>
+  <span class="fn">NOW</span>()                                <span class="kw">AS</span> <span class="alias">SekarangLengkap</span>,
+  <span class="fn">CURDATE</span>()                            <span class="kw">AS</span> <span class="alias">TanggalHariIni</span>,
+  <span class="fn">CURTIME</span>()                            <span class="kw">AS</span> <span class="alias">WaktuSekarang</span>,
+  <span class="fn">DATEDIFF</span>(<span class="fn">NOW</span>(), <span class="str">'2023-01-01'</span>)      <span class="kw">AS</span> <span class="alias">HariSejak2023</span>,
+  <span class="fn">DATE_FORMAT</span>(<span class="fn">NOW</span>(), <span class="str">'%d/%m/%Y'</span>)    <span class="kw">AS</span> <span class="alias">FormatIndonesia</span>;</pre></div>
+
+    <!-- ── LIKE PATTERNS ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 C. LIKE – Semua Pola Penting</div>
+
+    <div class="case-label"><span class="num-badge">LIKE 1</span> Semua variasi LIKE pattern <span class="diff-badge easy">Easy</span></div>
+    <div class="code-block"><div class="code-header"><span class="code-label">like-patterns.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- % = wildcard (0 atau lebih karakter apapun)</span>
+<span class="cmt">-- _ = wildcard (tepat 1 karakter apapun)</span>
+
+<span class="cmt">-- Mengandung kata 'Wild'</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>;
+
+<span class="cmt">-- Diawali 'Wild'</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'Wild%'</span>;
+
+<span class="cmt">-- Diakhiri 'Berry'</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Berry'</span>;
+
+<span class="cmt">-- Nama punya spasi (minimal 2 kata)</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span> <span class="kw">WHERE</span> <span class="col">CustomerName</span> <span class="kw">LIKE</span> <span class="str">'% %'</span>;
+
+<span class="cmt">-- Tepat 5 karakter (5 underscore)</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">ProductID</span> <span class="kw">LIKE</span> <span class="str">'_____'</span>;
+
+<span class="cmt">-- Diawali 'P' lalu tepat 3 karakter</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">ProductID</span> <span class="kw">LIKE</span> <span class="str">'P___'</span>;
+
+<span class="cmt">-- NOT LIKE: tidak mengandung 'Expired'</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">ProductName</span> <span class="kw">NOT LIKE</span> <span class="str">'%Expired%'</span>;
+
+<span class="cmt">-- Email dari Gmail</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span> <span class="kw">WHERE</span> <span class="col">Email</span> <span class="kw">LIKE</span> <span class="str">'%@gmail.com'</span>;</pre></div>
+
+    <!-- ── ORDER BY ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 D. ORDER BY – ASC dan DESC (dari PDF)</div>
+
+    <div class="code-block"><div class="code-header"><span class="code-label">orderby-pdf-notes.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- ASC = Ascending = A→Z / 0→9 (DEFAULT jika tidak ditulis)</span>
+<span class="kw">SELECT</span> <span class="col">ProductName</span>, <span class="col">Price</span>
+<span class="kw">FROM</span>   <span class="tbl">MsProduct</span>
+<span class="kw">ORDER BY</span> <span class="col">Price</span> <span class="kw">ASC</span>;      <span class="cmt">-- harga dari terkecil ke terbesar</span>
+
+<span class="cmt">-- DESC = Descending = Z→A / 9→0</span>
+<span class="kw">SELECT</span> <span class="col">ProductName</span>, <span class="col">Price</span>
+<span class="kw">FROM</span>   <span class="tbl">MsProduct</span>
+<span class="kw">ORDER BY</span> <span class="col">Price</span> <span class="kw">DESC</span>;     <span class="cmt">-- harga dari terbesar ke terkecil</span>
+
+<span class="cmt">-- ORDER BY di UNION: harus di akhir query terakhir</span>
+<span class="kw">SELECT</span> <span class="col">ProductName</span>, <span class="col">Price</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">Price</span> <span class="col">&gt;</span> <span class="num">100000</span>
+<span class="kw">UNION</span>
+<span class="kw">SELECT</span> <span class="col">ProductName</span>, <span class="col">Price</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span> <span class="kw">WHERE</span> <span class="col">Price</span> <span class="col">&lt;=</span> <span class="num">100000</span>
+<span class="kw">ORDER BY</span> <span class="col">Price</span> <span class="kw">DESC</span>;    <span class="cmt">-- ← HANYA di sini, bukan di tengah</span></pre></div>
+
+    <!-- ── INTERSECT & EXCEPT ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 E. INTERSECT & EXCEPT (dari PDF – Materi Quiz)</div>
+
+    <div class="theory">
+      <strong>INTERSECT</strong> = seperti INNER JOIN tapi cek seluruh baris – hasilnya adalah baris yang <em>ada di kedua query</em>.<br>
+      <strong>EXCEPT</strong> = kebalikan INTERSECT – hasilnya baris yang <em>ada di query pertama tapi TIDAK ada di query kedua</em>.
+    </div>
+
+    <div class="code-block"><div class="code-header"><span class="code-label">intersect-except.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- ══ INTERSECT: hanya baris yang ADA DI KEDUANYA ══</span>
+<span class="kw">SELECT</span> <span class="col">CustomerID</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span>
+<span class="kw">WHERE</span>  <span class="col">City</span> <span class="col">=</span> <span class="str">'Jakarta'</span>
+
+<span class="kw">INTERSECT</span>
+
+<span class="kw">SELECT</span> <span class="col">CustomerID</span> <span class="kw">FROM</span> <span class="tbl">TransactionHeader</span>;
+<span class="cmt">-- → CustomerID dari Jakarta yang PERNAH transaksi</span>
+
+<span class="cmt">-- ══ EXCEPT: ada di query pertama tapi TIDAK di kedua ══</span>
+<span class="cmt">-- Contoh dari PDF:</span>
+<span class="cmt">-- Table A id: 1,2,3 | Table B id: 2,3,4</span>
+
+<span class="cmt">-- A EXCEPT B → hasil: 1 (ada di A tapi tidak di B)</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">table_A</span>
+<span class="kw">EXCEPT</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">table_B</span>;
+
+<span class="cmt">-- B EXCEPT A → hasil: 4 (ada di B tapi tidak di A)</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">table_B</span>
+<span class="kw">EXCEPT</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">table_A</span>;
+
+<span class="cmt">-- ⚠️ MySQL tidak support INTERSECT/EXCEPT langsung
+-- Gunakan alternatif ini di MySQL:</span>
+
+<span class="cmt">-- INTERSECT pakai INNER JOIN:</span>
+<span class="kw">SELECT DISTINCT</span> <span class="col">a.CustomerID</span>
+<span class="kw">FROM</span>      <span class="tbl">MsCustomer</span>      <span class="alias">a</span>
+<span class="kw">INNER JOIN</span> <span class="tbl">TransactionHeader</span> <span class="alias">b</span> <span class="kw">ON</span> <span class="col">a.CustomerID</span> <span class="col">= b.CustomerID</span>
+<span class="kw">WHERE</span> <span class="col">a.City</span> <span class="col">=</span> <span class="str">'Jakarta'</span>;
+
+<span class="cmt">-- EXCEPT pakai NOT IN / LEFT JOIN + IS NULL:</span>
+<span class="kw">SELECT</span> <span class="col">CustomerID</span> <span class="kw">FROM</span> <span class="tbl">MsCustomer</span>
+<span class="kw">WHERE</span>  <span class="col">CustomerID</span> <span class="kw">NOT IN</span> (
+  <span class="kw">SELECT DISTINCT</span> <span class="col">CustomerID</span> <span class="kw">FROM</span> <span class="tbl">TransactionHeader</span>
+);</pre></div>
+
+    <div class="warn-box">⚠️ <div><strong>Perhatian MySQL!</strong> MySQL versi lama tidak mendukung INTERSECT dan EXCEPT secara langsung. Di MySQL 8.0+ sudah didukung. Kalau soal quiz pakai MariaDB/MySQL lama, gunakan INNER JOIN sebagai pengganti INTERSECT dan NOT IN / LEFT JOIN IS NULL sebagai pengganti EXCEPT.</div></div>
+
+    <!-- ── ALTER VIEW ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 F. ALTER VIEW (dari PDF)</div>
+
+    <div class="code-block"><div class="code-header"><span class="code-label">alter-view.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- CREATE VIEW (buat baru)</span>
+<span class="kw">CREATE VIEW</span> <span class="tbl">v_WildProduct</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> <span class="col">ProductID</span>, <span class="col">ProductName</span>, <span class="col">Price</span>
+<span class="kw">FROM</span>   <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span>  <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>;
+
+<span class="cmt">-- ALTER VIEW (ubah definisi view yang sudah ada)</span>
+<span class="kw">ALTER VIEW</span> <span class="tbl">v_WildProduct</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span>
+  <span class="col">ProductID</span>,
+  <span class="fn">UPPER</span>(<span class="col">ProductName</span>) <span class="kw">AS</span> <span class="alias">ProductName</span>,
+  <span class="col">Price</span>,
+  <span class="col">CategoryID</span>          <span class="cmt">-- kolom baru ditambah</span>
+<span class="kw">FROM</span>   <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span>  <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>;
+
+<span class="cmt">-- CREATE OR REPLACE VIEW (cara lain ubah view)</span>
+<span class="kw">CREATE OR REPLACE VIEW</span> <span class="tbl">v_WildProduct</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> <span class="col">ProductID</span>, <span class="fn">UPPER</span>(<span class="col">ProductName</span>) <span class="kw">AS</span> <span class="alias">ProductName</span>, <span class="col">Price</span>
+<span class="kw">FROM</span>   <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span>  <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>;
+
+<span class="cmt">-- DROP VIEW (hapus view)</span>
+<span class="kw">DROP VIEW</span> <span class="tbl">v_WildProduct</span>;
+<span class="kw">DROP VIEW IF EXISTS</span> <span class="tbl">v_WildProduct</span>;</pre></div>
+
+    <!-- ── CREATE INDEX ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 G. CREATE INDEX & DROP INDEX (dari PDF)</div>
+
+    <div class="theory">
+      <strong>INDEX</strong> membuat "daftar isi" untuk kolom sehingga pencarian lebih cepat. Tidak mengubah data, hanya mempercepat query.
+    </div>
+
+    <div class="code-block"><div class="code-header"><span class="code-label">index.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Sintaks PDF: CREATE INDEX nama ON tabel(kolom)</span>
+<span class="kw">CREATE INDEX</span> <span class="col">idx_productname</span>
+  <span class="kw">ON</span> <span class="tbl">MsProduct</span>(<span class="col">ProductName</span>);
+
+<span class="cmt">-- Index multi-kolom</span>
+<span class="kw">CREATE INDEX</span> <span class="col">idx_customer_city</span>
+  <span class="kw">ON</span> <span class="tbl">MsCustomer</span>(<span class="col">CustomerName</span>, <span class="col">City</span>);
+
+<span class="cmt">-- UNIQUE Index</span>
+<span class="kw">CREATE UNIQUE INDEX</span> <span class="col">idx_email_unique</span>
+  <span class="kw">ON</span> <span class="tbl">MsCustomer</span>(<span class="col">Email</span>);
+
+<span class="cmt">-- Sintaks PDF: DROP INDEX nama ON tabel</span>
+<span class="kw">DROP INDEX</span> <span class="col">idx_productname</span> <span class="kw">ON</span> <span class="tbl">MsProduct</span>;</pre></div>
+
+    <!-- ── TEMPORARY TABLE ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 H. TEMPORARY TABLE (dari PDF)</div>
+
+    <div class="theory">
+      <strong>TEMPORARY TABLE</strong> = tabel sementara yang hanya ada selama sesi koneksi berlangsung. Tidak muncul di daftar tabel permanen. Bisa di-SELECT, INSERT, UPDATE, DELETE seperti tabel biasa.
+    </div>
+
+    <div class="code-block"><div class="code-header"><span class="code-label">temporary-table.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- Sintaks dari PDF</span>
+<span class="kw">CREATE TEMPORARY TABLE</span> <span class="tbl">temp_TopProduct</span> (
+  <span class="col">ProductID</span>   <span class="fn">CHAR</span>(<span class="num">5</span>)       <span class="kw">NOT NULL</span>,
+  <span class="col">ProductName</span> <span class="fn">VARCHAR</span>(<span class="num">100</span>)  <span class="kw">NOT NULL</span>,
+  <span class="col">TotalSold</span>   <span class="fn">INT</span>           <span class="kw">DEFAULT</span> <span class="num">0</span>
+);
+
+<span class="cmt">-- Isi dari query</span>
+<span class="kw">INSERT INTO</span> <span class="tbl">temp_TopProduct</span>
+<span class="kw">SELECT</span>
+  <span class="col">p.ProductID</span>,
+  <span class="col">p.ProductName</span>,
+  <span class="fn">SUM</span>(<span class="col">td.quantity</span>) <span class="kw">AS</span> <span class="alias">TotalSold</span>
+<span class="kw">FROM</span>  <span class="tbl">TransactionDetail</span> <span class="alias">td</span>
+<span class="kw">JOIN</span>  <span class="tbl">MsProduct</span>         <span class="alias">p</span> <span class="kw">ON</span> <span class="col">td.ProductID</span> <span class="col">= p.ProductID</span>
+<span class="kw">GROUP BY</span> <span class="col">p.ProductID</span>, <span class="col">p.ProductName</span>;
+
+<span class="cmt">-- Pakai seperti tabel biasa</span>
+<span class="kw">SELECT</span> <span class="col">*</span> <span class="kw">FROM</span> <span class="tbl">temp_TopProduct</span>
+<span class="kw">WHERE</span>  <span class="col">TotalSold</span> <span class="col">&gt;</span> <span class="num">50</span>
+<span class="kw">ORDER BY</span> <span class="col">TotalSold</span> <span class="kw">DESC</span>;
+
+<span class="cmt">-- Contoh dari PDF (tabel tutor dengan constraint)</span>
+<span class="kw">CREATE TEMPORARY TABLE</span> <span class="tbl">tutor</span> (
+  <span class="col">ID</span>           <span class="fn">CHAR</span>(<span class="num">4</span>)      <span class="kw">CHECK</span>(<span class="col">ID</span> <span class="fn">REGEXP</span>(<span class="str">'^ID[0-9][0-9]$'</span>)),
+  <span class="col">NAMA_DEPAN</span>   <span class="fn">VARCHAR</span>(<span class="num">20</span>) <span class="kw">NOT NULL</span>,
+  <span class="col">NAMA_BELAKANG</span> <span class="fn">VARCHAR</span>(<span class="num">20</span>) <span class="kw">NOT NULL</span>,
+  <span class="kw">CONSTRAINT</span> <span class="col">fk_tutor</span>
+    <span class="kw">FOREIGN KEY</span>(<span class="col">ID</span>) <span class="kw">REFERENCES</span> <span class="tbl">MsStaff</span>(<span class="col">StaffID</span>)
+);</pre></div>
+
+    <!-- ── UPDATE & DELETE REVIEW ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 I. UPDATE & DELETE – Ringkasan dari Catatan</div>
+
+    <div class="code-block"><div class="code-header"><span class="code-label">update-delete-summary.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">━━━ UPDATE ━━━</span>
+<span class="kw">UPDATE</span> <span class="tbl">MsProduct</span>
+<span class="kw">SET</span>    <span class="col">Price</span> <span class="col">=</span> <span class="col">Price</span> <span class="col">*</span> <span class="num">1.1</span>        <span class="cmt">-- naikkan 10%</span>
+<span class="kw">WHERE</span>  <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Wild%'</span>;
+
+<span class="cmt">-- Update + YEAR filter</span>
+<span class="kw">UPDATE</span> <span class="tbl">TransactionHeader</span>
+<span class="kw">SET</span>    <span class="col">TransactionDate</span> <span class="col">=</span> <span class="fn">CURDATE</span>()
+<span class="kw">WHERE</span>  <span class="fn">YEAR</span>(<span class="col">TransactionDate</span>) <span class="col">&lt;</span> <span class="num">2020</span>;
+
+<span class="cmt">━━━ DELETE ━━━</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">MsProduct</span>
+<span class="kw">WHERE</span>  <span class="col">ProductName</span> <span class="kw">LIKE</span> <span class="str">'%Expired%'</span>;
+
+<span class="cmt">-- Delete berdasarkan YEAR</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">TransactionHeader</span>
+<span class="kw">WHERE</span>  <span class="fn">YEAR</span>(<span class="col">TransactionDate</span>) <span class="col">&lt;</span> <span class="num">2020</span>;
+
+<span class="cmt">-- Delete dengan subquery</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">TransactionDetail</span>
+<span class="kw">WHERE</span>  <span class="col">ProductID</span> <span class="kw">NOT IN</span> (
+  <span class="kw">SELECT</span> <span class="col">ProductID</span> <span class="kw">FROM</span> <span class="tbl">MsProduct</span>
+);</pre></div>
+
+    <!-- ── TABEL RANGKUMAN FUNGSI ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 J. Tabel Rangkuman Semua Fungsi String & Date</div>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Fungsi</th><th>Kegunaan</th><th>Contoh</th><th>Hasil</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>UPPER(col)</code></td><td>Semua huruf kapital</td><td>UPPER('wild berry')</td><td>'WILD BERRY'</td></tr>
+        <tr><td><code>LOWER(col)</code></td><td>Semua huruf kecil</td><td>LOWER('WILD')</td><td>'wild'</td></tr>
+        <tr><td><code>REVERSE(col)</code></td><td>Balik urutan huruf</td><td>REVERSE('ABC')</td><td>'CBA'</td></tr>
+        <tr><td><code>LENGTH(col)</code></td><td>Panjang string</td><td>LENGTH('Wild')</td><td>4</td></tr>
+        <tr><td><code>LEFT(col, n)</code></td><td>n karakter dari kiri</td><td>LEFT('ABCDEF', 3)</td><td>'ABC'</td></tr>
+        <tr><td><code>RIGHT(col, n)</code></td><td>n karakter dari kanan</td><td>RIGHT('ABCDEF', 3)</td><td>'DEF'</td></tr>
+        <tr><td><code>SUBSTRING(col, s, n)</code></td><td>Potong dari posisi s sepanjang n</td><td>SUBSTRING('TR001', 3, 3)</td><td>'001'</td></tr>
+        <tr><td><code>REPLACE(col, a, b)</code></td><td>Ganti string a → b</td><td>REPLACE('TR001','TR','INV-')</td><td>'INV-001'</td></tr>
+        <tr><td><code>CONCAT(a, b, ...)</code></td><td>Gabungkan string</td><td>CONCAT('Hello', ' ', 'World')</td><td>'Hello World'</td></tr>
+        <tr><td><code>TRIM(col)</code></td><td>Hapus spasi awal/akhir</td><td>TRIM('  hi  ')</td><td>'hi'</td></tr>
+        <tr><td><code>POSITION(c IN col)</code></td><td>Posisi karakter c pertama</td><td>POSITION('e' IN 'Berry')</td><td>2</td></tr>
+        <tr><td><code>YEAR(date)</code></td><td>Ambil tahun</td><td>YEAR('2023-06-15')</td><td>2023</td></tr>
+        <tr><td><code>MONTH(date)</code></td><td>Ambil bulan (1-12)</td><td>MONTH('2023-06-15')</td><td>6</td></tr>
+        <tr><td><code>DAY(date)</code></td><td>Ambil hari (1-31)</td><td>DAY('2023-06-15')</td><td>15</td></tr>
+        <tr><td><code>NOW()</code></td><td>Tanggal + waktu sekarang</td><td>NOW()</td><td>'2026-05-25 22:10:00'</td></tr>
+        <tr><td><code>CURDATE()</code></td><td>Tanggal hari ini</td><td>CURDATE()</td><td>'2026-05-25'</td></tr>
+        <tr><td><code>DATEDIFF(a, b)</code></td><td>Selisih hari antara a dan b</td><td>DATEDIFF('2026-01-01','2023-01-01')</td><td>1096</td></tr>
+        <tr><td><code>DATE_FORMAT(d, fmt)</code></td><td>Format tanggal custom</td><td>DATE_FORMAT(NOW(),'%d/%m/%Y')</td><td>'25/05/2026'</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ── URUTAN QUERY ── -->
+    <div style="font-size:16px;font-weight:800;color:var(--accent);margin:28px 0 16px;border-bottom:2px solid var(--border);padding-bottom:8px">📌 K. Urutan Klausa SELECT (General Command Sequence dari PDF)</div>
+
+    <div class="code-block"><div class="code-header"><span class="code-label">general-select-sequence.sql</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre><span class="cmt">-- URUTAN WAJIB (dari PDF DB Quiz 2, Sesi 5)</span>
+<span class="kw">SELECT</span>   <span class="col">column_name(s)</span>          <span class="cmt">-- 1. Kolom apa saja yang ditampilkan</span>
+<span class="kw">FROM</span>     <span class="tbl">table_name</span>              <span class="cmt">-- 2. Dari tabel mana</span>
+<span class="kw">JOIN</span>     <span class="tbl">another_table</span>           <span class="cmt">-- 3. Gabung tabel lain</span>
+  <span class="kw">ON</span>     <span class="col">kondisi_join</span>
+<span class="kw">WHERE</span>    <span class="col">condition</span>               <span class="cmt">-- 4. Filter baris</span>
+<span class="kw">GROUP BY</span> <span class="col">column_name(s)</span>         <span class="cmt">-- 5. Kelompokkan</span>
+<span class="kw">HAVING</span>   <span class="col">kondisi_agregat</span>        <span class="cmt">-- 6. Filter setelah group</span>
+<span class="kw">ORDER BY</span> <span class="col">column_name(s)</span> <span class="kw">ASC</span>/<span class="kw">DESC</span> <span class="cmt">-- 7. Urutkan</span>
+<span class="kw">LIMIT</span>    <span class="num">n</span>;                      <span class="cmt">-- 8. Batasi baris</span>
+
+<span class="cmt">-- ══ PERBEDAAN UNION / UNION ALL / INTERSECT / EXCEPT ══</span>
+<span class="cmt">-- UNION          → gabung, hapus duplikat</span>
+<span class="cmt">-- UNION ALL      → gabung, simpan duplikat</span>
+<span class="cmt">-- INTERSECT      → hanya baris yang ADA DI KEDUANYA</span>
+<span class="cmt">-- EXCEPT         → baris di query 1 yang TIDAK ADA di query 2</span></pre></div>
+
+  </div>
+</div>
+
+<!-- QUICK REF -->
+<div class="quick-ref" id="ref">
+  <h2>⚡ Quick Reference – Semua Perintah & Fungsi</h2>
+  <div class="ref-grid">
+    <div class="ref-item"><div class="cmd">UPPER(col) / LOWER(col)</div><div class="desc">Huruf besar / kecil</div></div>
+    <div class="ref-item"><div class="cmd">REPLACE(col,'a','b')</div><div class="desc">Ganti substring a→b</div></div>
+    <div class="ref-item"><div class="cmd">LENGTH(col)</div><div class="desc">Panjang string</div></div>
+    <div class="ref-item"><div class="cmd">LEFT(col,n) / RIGHT(col,n)</div><div class="desc">n karakter kiri/kanan</div></div>
+    <div class="ref-item"><div class="cmd">SUBSTRING(col,start,len)</div><div class="desc">Potong string</div></div>
+    <div class="ref-item"><div class="cmd">CONCAT(a,b,c)</div><div class="desc">Gabung string</div></div>
+    <div class="ref-item"><div class="cmd">TRIM(col)</div><div class="desc">Hapus spasi awal/akhir</div></div>
+    <div class="ref-item"><div class="cmd">FORMAT(num, decimal)</div><div class="desc">Format angka dengan koma</div></div>
+    <div class="ref-item"><div class="cmd">col LIKE '%x%'</div><div class="desc">Mengandung x</div></div>
+    <div class="ref-item"><div class="cmd">col LIKE '% %'</div><div class="desc">Ada spasi (≥2 kata)</div></div>
+    <div class="ref-item"><div class="cmd">col BETWEEN a AND b</div><div class="desc">Nilai antara a dan b</div></div>
+    <div class="ref-item"><div class="cmd">col IN (val1,val2)</div><div class="desc">Cocok salah satu nilai</div></div>
+    <div class="ref-item"><div class="cmd">col IS NULL / IS NOT NULL</div><div class="desc">Cek nilai NULL</div></div>
+    <div class="ref-item"><div class="cmd">COUNT(*) / COUNT(col)</div><div class="desc">Hitung baris / non-null</div></div>
+    <div class="ref-item"><div class="cmd">SUM(col)</div><div class="desc">Total nilai</div></div>
+    <div class="ref-item"><div class="cmd">AVG(col)</div><div class="desc">Rata-rata nilai</div></div>
+    <div class="ref-item"><div class="cmd">MAX(col) / MIN(col)</div><div class="desc">Nilai terbesar/terkecil</div></div>
+    <div class="ref-item"><div class="cmd">GROUP BY col</div><div class="desc">Kelompokkan per nilai col</div></div>
+    <div class="ref-item"><div class="cmd">HAVING kondisi_agregat</div><div class="desc">Filter setelah GROUP BY</div></div>
+    <div class="ref-item"><div class="cmd">CASE WHEN...THEN...END</div><div class="desc">Kolom kondisional</div></div>
+    <div class="ref-item"><div class="cmd">JOIN...ON / LEFT JOIN</div><div class="desc">Gabung tabel</div></div>
+    <div class="ref-item"><div class="cmd">UNION / UNION ALL</div><div class="desc">Gabung hasil SELECT</div></div>
+    <div class="ref-item"><div class="cmd">ORDER BY col ASC/DESC</div><div class="desc">Urutkan hasil</div></div>
+    <div class="ref-item"><div class="cmd">LIMIT n OFFSET m</div><div class="desc">Paging: skip m, ambil n</div></div>
+    <div class="ref-item"><div class="cmd">ALTER TABLE...ADD/MODIFY</div><div class="desc">Ubah struktur tabel</div></div>
+    <div class="ref-item"><div class="cmd">CREATE VIEW v AS SELECT</div><div class="desc">Buat virtual tabel</div></div>
+    <div class="ref-item"><div class="cmd">CREATE OR REPLACE VIEW</div><div class="desc">Update view yang ada</div></div>
+    <div class="ref-item"><div class="cmd">DROP VIEW IF EXISTS v</div><div class="desc">Hapus view</div></div>
+    <div class="ref-item"><div class="cmd">UPDATE t SET col=val WHERE</div><div class="desc">Ubah data (pakai WHERE!)</div></div>
+    <div class="ref-item"><div class="cmd">DELETE FROM t WHERE</div><div class="desc">Hapus baris (pakai WHERE!)</div></div>
+    <div class="ref-item"><div class="cmd">TRUNCATE TABLE t</div><div class="desc">Hapus semua, reset AI</div></div>
+    <div class="ref-item"><div class="cmd">YEAR() / MONTH() / DAY()</div><div class="desc">Ambil bagian tanggal</div></div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  📚 MySQL Quiz Master Guide – 20 Case Per Topik &nbsp;|&nbsp; Dibuat untuk persiapan quiz besok pagi Binus &nbsp;|&nbsp; Semangat! 🔥💪
+</footer>
+
+<script>
+function copyCode(btn){
+  const pre=btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(()=>{
+    btn.textContent='✓ Copied!';
+    btn.style.background='#3fb950';btn.style.color='#000';
+    setTimeout(()=>{btn.textContent='Copy';btn.style.background='';btn.style.color=''},2000);
+  });
+}
+// Smooth scroll for nav links
+document.querySelectorAll('.nav a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
